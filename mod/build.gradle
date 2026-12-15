@@ -1,0 +1,18 @@
+plugins {
+    id 'fabric-loom' version '1.6.12'
+}
+version = '0.2.14'
+group = 'dev.npcstudio'
+base { archivesName = 'npcstudio' }
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.15.6'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+test { useJUnitPlatform() }
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }

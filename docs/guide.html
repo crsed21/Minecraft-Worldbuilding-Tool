@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>NPC Studio — руководство</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  @page :first { margin: 0; }
+  :root { --ink:#1d232b; --muted:#5f6b7a; --line:#dde2e8; --gold:#b8873f; --gold-soft:#f6eddf; --blue:#3f6fc4; --blue-soft:#eaf0fb; --green:#2f8a5b; --green-soft:#e6f4ec; --red:#b4483f; --red-soft:#f9e9e7; --code:#f2f4f7; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 10.5pt/1.55 "Segoe UI", Inter, Arial, sans-serif; color: var(--ink); }
+  main { max-width: 820px; margin: 0 auto; padding: 0 18px 60px; }
+  @media print { main { padding: 0; max-width: none; } }
+
+  /* ---------- title page ---------- */
+  .cover { height: 297mm; width: 210mm; margin: 0 auto; position: relative; overflow: hidden; color: #eef2f7;
+    background: radial-gradient(circle at 78% 18%, #2b3a52 0, transparent 46%), linear-gradient(160deg, #10151c 0%, #18202b 55%, #121820 100%);
+    page-break-after: always; break-after: page; }
+  @media screen { .cover { width: 100%; max-width: 820px; height: 1060px; border-radius: 14px; margin: 24px auto 40px; } }
+  .cover .grid { position: absolute; inset: 0; opacity: .13;
+    background-image: linear-gradient(#93a6c2 1px, transparent 1px), linear-gradient(90deg, #93a6c2 1px, transparent 1px); background-size: 28px 28px; }
+  .cover .inner { position: absolute; inset: 0; padding: 70px 64px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 800; letter-spacing: .08em; font-size: 15pt; }
+  .brand .cube { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, #d6aa69, #a87634); display: grid; place-items: center; color: #10151c; font-size: 20pt; }
+  .brand span { color: #d6aa69; }
+  .cover h1 { font-size: 40pt; line-height: 1.08; margin: 160px 0 18px; font-weight: 800; letter-spacing: -.01em; }
+  .cover h1 em { font-style: normal; color: #d6aa69; }
+  .cover .sub { font-size: 14pt; color: #b9c4d3; max-width: 470px; }
+  .cover .flow { margin-top: 70px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cover .flow div { border: 1px solid #3a4a61; background: #1b2532cc; border-radius: 10px; padding: 12px 16px; font-size: 10pt; color: #dfe6ef; }
+  .cover .flow b { display: block; color: #d6aa69; font-size: 9pt; letter-spacing: .06em; }
+  .cover .flow i { color: #6f819b; font-style: normal; font-size: 16pt; }
+  .cover .meta { margin-top: auto; display: flex; justify-content: space-between; font-size: 9.5pt; color: #8c9bb0; border-top: 1px solid #2c3949; padding-top: 18px; }
+
+  /* ---------- contents ---------- */
+  .toc { page-break-after: always; break-after: page; }
+  .toc h2 { border: 0; margin-top: 0; }
+  .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+  .toc > ol > li { margin: 0 0 9px; }
+  .toc a { color: var(--ink); text-decoration: none; display: flex; gap: 10px; align-items: baseline; }
+  .toc a .n { color: var(--gold); font-weight: 700; min-width: 26px; }
+  .toc a .t { font-weight: 600; }
+  .toc a .p { min-width: 18px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .toc a .d { flex: 1; border-bottom: 1px dotted #b9c1cb; transform: translateY(-3px); }
+  .toc ol ol { padding-left: 36px; margin-top: 3px; columns: 2; column-gap: 26px; }
+  .toc ol ol li { font-size: 9.5pt; margin: 1px 0; break-inside: avoid; }
+  .toc ol ol a { color: var(--muted); }
+
+  /* ---------- body text ---------- */
+  h2 { font-size: 19pt; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: flex; gap: 12px; align-items: baseline; }
+  h2 .n { color: var(--gold); }
+  section.chapter { page-break-before: always; break-before: page; }
+  section.chapter:first-of-type { page-break-before: auto; }
+  h3 { font-size: 12.5pt; margin: 22px 0 6px; color: #243042; }
+  h4 { font-size: 10.5pt; margin: 14px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  p { margin: 6px 0 8px; }
+  ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+  li { margin: 2px 0; }
+  code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.3pt; background: var(--code); border-radius: 4px; padding: 1px 5px; }
+  kbd { border: 1px solid #cdd3db; border-bottom-width: 2px; background: #fff; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.2pt; background: #161c24; color: #e7edf5; border-radius: 8px; padding: 10px 14px; overflow-x: auto; line-height: 1.5; break-inside: avoid; }
+  pre .c { color: #8494aa; }
+  .lead { font-size: 11.5pt; color: #354153; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9.6pt; break-inside: auto; }
+  th { text-align: left; background: #eef1f5; color: #3a4658; font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr { break-inside: avoid; }
+  td:first-child { white-space: nowrap; }
+  td.wrap { white-space: normal; }
+  .box { border-radius: 10px; padding: 10px 14px; margin: 12px 0; break-inside: avoid; border-left: 4px solid; }
+  .box b.h { display: block; margin-bottom: 2px; }
+  .tip { background: var(--blue-soft); border-color: var(--blue); }
+  .tip b.h { color: var(--blue); }
+  .ok { background: var(--green-soft); border-color: var(--green); }
+  .ok b.h { color: var(--green); }
+  .warn { background: var(--red-soft); border-color: var(--red); }
+  .warn b.h { color: var(--red); }
+  .note { background: var(--gold-soft); border-color: var(--gold); }
+  .note b.h { color: var(--gold); }
+
+  /* steps */
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps > li { counter-increment: step; position: relative; padding: 2px 0 8px 40px; break-inside: avoid; }
+  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 10pt; }
+
+  /* recipe cards */
+  .recipe { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 6px; margin: 14px 0; break-inside: avoid; }
+  .recipe h3 { margin-top: 0; display: flex; justify-content: space-between; align-items: baseline; }
+  .recipe h3 small { font-size: 8.5pt; color: var(--muted); font-weight: 500; }
+
+  /* graph diagrams */
+  .graph { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 14px; font-size: 9pt; break-inside: avoid; }
+  .graph .b { border-radius: 8px; padding: 6px 10px; border: 1px solid; background: #fff; }
+  .graph .npc { border-color: #6e9fff; background: #eef3ff; }
+  .graph .pl { border-color: #4bb37a; background: #ecf8f1; }
+  .graph .cond { border-color: #d89a3c; background: #fdf4e6; }
+  .graph .act { border-color: #9a78e0; background: #f3eefd; }
+  .graph .end { border-color: #9aa3ae; background: #f2f4f6; }
+  .graph .ev { border-color: #9a78e0; background: #f3eefd; }
+  .graph i { font-style: normal; color: #8b96a5; }
+  .graph .y { color: var(--green); font-weight: 700; }
+  .graph .no { color: var(--red); font-weight: 700; }
+  .tree { border-left: 2px solid var(--line); margin: 6px 0 12px 8px; padding-left: 14px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+  .legend span { font-size: 9pt; border-radius: 6px; padding: 3px 8px; border: 1px solid; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mock { border: 1px solid #2b3440; border-radius: 10px; overflow: hidden; font-size: 8.5pt; color: #cfd8e3; background: #11161d; margin: 10px 0 14px; break-inside: avoid; }
+  .mock .top { background: #161c24; padding: 7px 12px; border-bottom: 1px solid #2b3440; display: flex; justify-content: space-between; }
+  .mock .row { display: grid; grid-template-columns: 34px 150px 1fr 170px; min-height: 170px; }
+  .mock .row > div { border-right: 1px solid #2b3440; padding: 8px; }
+  .mock .row > div:last-child { border: 0; }
+  .mock .lbl { display: inline-block; background: #d6aa69; color: #11161d; border-radius: 50%; width: 16px; height: 16px; text-align: center; font-weight: 700; font-size: 8pt; line-height: 16px; margin-right: 4px; }
+  .mock .bottom { background: #161c24; padding: 5px 12px; border-top: 1px solid #2b3440; }
+  .mc { background: linear-gradient(90deg, #6d8a4a 0 45%, #1a1714 45%); border-radius: 10px; padding: 14px; color: #e8e1d3; font-size: 9pt; margin: 10px 0 14px; display: grid; grid-template-columns: 45% 1fr; gap: 12px; break-inside: avoid; }
+  .mc .panel { padding-left: 6px; }
+  .mc .who { font-weight: 800; letter-spacing: .03em; }
+  .mc .old { color: #8c857a; }
+  .mc .opt { color: #d9683a; margin: 2px 0; }
+  .mc .face { width: 44px; height: 54px; background: #6b4d36; border: 1px solid #74ce98; float: left; margin: 0 10px 6px 0; border-radius: 2px; }
+  .small { font-size: 9pt; color: var(--muted); }
+  .center { text-align: center; }
+  a { color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- =================================================== TITLE PAGE -->
+<div class="cover">
+  <div class="grid"></div>
+  <div class="inner">
+    <div class="brand"><div class="cube">▣</div>NPC<span>STUDIO</span></div>
+    <h1>Руководство<br>по <em>NPC Studio</em><br>и моду для Minecraft</h1>
+    <div class="sub">Как придумать персонажей, диалоги, задания и поведение в редакторе — и оживить их в игре. С краткими пошаговыми рецептами.</div>
+    <div class="flow">
+      <div><b>1 · РЕДАКТОР</b>NPC Studio</div><i>→</i>
+      <div><b>2 · ПАКЕТ</b>файл .npcpack</div><i>→</i>
+      <div><b>3 · ИГРА</b>мод NPC Studio</div>
+    </div>
+    <div class="meta"><span>Версия 0.1 · Minecraft 1.20.1 · Fabric</span><span>Ноябрь 2026</span></div>
+  </div>
+</div>
+
+<main>
+<!-- =================================================== CONTENTS -->
+<section class="toc" id="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#s1"><span class="n">1</span><span class="t">Что это и как устроено</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s2"><span class="n">2</span><span class="t">Быстрый старт за 10 минут</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s3"><span class="n">3</span><span class="t">Установка</span><span class="d"></span><span class="p"></span></a>
+      <ol><li><a href="#s3-1">Редактор и ярлык</a></li><li><a href="#s3-2">Тестовый Minecraft</a></li><li><a href="#s3-3">Обычный Minecraft</a></li><li><a href="#s3-4">Сервер</a></li></ol></li>
+    <li><a href="#s4"><span class="n">4</span><span class="t">Окно NPC Studio</span><span class="d"></span><span class="p"></span></a>
+      <ol><li><a href="#s4-1">Части окна</a></li><li><a href="#s4-2">Работа с графом</a></li><li><a href="#s4-3">Горячие клавиши</a></li><li><a href="#s4-4">Файлы и сохранение</a></li></ol></li>
+    <li><a href="#s5"><span class="n">5</span><span class="t">Карточка персонажа</span><span class="d"></span><span class="p"></span></a>
+      <ol><li><a href="#s5-1">Основное и внешность</a></li><li><a href="#s5-2">Снаряжение</a></li><li><a href="#s5-3">Выживание</a></li><li><a href="#s5-4">Движение</a></li><li><a href="#s5-5">Звуки</a></li><li><a href="#s5-6">Торговля</a></li></ol></li>
+    <li><a href="#s6"><span class="n">6</span><span class="t">Диалоги</span><span class="d"></span><span class="p"></span></a>
+      <ol><li><a href="#s6-answers">Ответ только при условии</a></li><li><a href="#s6-memory">Память и переменные</a></li><li><a href="#s6-check">Проверки навыка</a></li><li><a href="#s6-voice">Кто говорит, варианты, оформление</a></li><li><a href="#s6-jump">Переходы и продолжение</a></li><li><a href="#s6-skills">Навыки персонажа</a></li></ol></li>
+    <li><a href="#s7"><span class="n">7</span><span class="t">Поведение</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s8"><span class="n">8</span><span class="t">Условия и действия: справочник</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s9"><span class="n">9</span><span class="t">Задания</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s10"><span class="n">10</span><span class="t">Отметки игрока — память о выборе</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s11"><span class="n">11</span><span class="t">Проверка проекта и предпросмотр</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s12"><span class="n">12</span><span class="t">Мод в игре: команды и окна</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s13"><span class="n">13</span><span class="t">Краткие гайды — готовые рецепты</span><span class="d"></span><span class="p"></span></a>
+      <ol><li><a href="#r1">Квест «принеси предметы»</a></li><li><a href="#r2">Новая ветка после квеста</a></li><li><a href="#r3">NPC помнит выбор</a></li><li><a href="#r4">Торговец</a></li><li><a href="#r5">Стражник с патрулём</a></li><li><a href="#r6">Питомец-моб</a></li><li><a href="#r7">«Дойди до места»</a></li><li><a href="#r8">Обмен «3 железа → меч»</a></li><li><a href="#r9">Цепочка заданий</a></li><li><a href="#r10">Разные реплики днём и ночью</a></li><li><a href="#r11">Ответ после условия</a></li><li><a href="#r12">Доверие NPC</a></li><li><a href="#r13">Проверка «Убеждение»</a></li><li><a href="#r14">Общий кусок диалога</a></li><li><a href="#r15">Навыки в разговоре</a></li></ol></li>
+    <li><a href="#s14"><span class="n">14</span><span class="t">Примеры в комплекте</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s15"><span class="n">15</span><span class="t">Частые вопросы и проблемы</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s16"><span class="n">16</span><span class="t">Ограничения версии 0.1</span><span class="d"></span><span class="p"></span></a></li>
+    <li><a href="#s17"><span class="n">17</span><span class="t">Приложение: где что лежит</span><span class="d"></span><span class="p"></span></a></li>
+  </ol>
+</section>
+
+<!-- =================================================== 1 -->
+<section class="chapter" id="s1">
+  <h2><span class="n">1</span>Что это и как устроено</h2>
+  <p class="lead">Проект состоит из двух программ, которые работают вместе. В <b>NPC Studio</b> вы придумываете персонажей мышкой, без программирования. <b>Мод NPC Studio</b> для Minecraft читает то, что вы сделали, и оживляет персонажей в мире.</p>
+
+  <div class="graph">
+    <div class="b npc"><b>NPC Studio</b><br>персонажи, диалоги,<br>задания, поведение</div><i>— «Экспорт пакета» →</i>
+    <div class="b cond"><b>файл .npcpack</b><br>всё содержимое<br>проекта</div><i>— кнопка «В игру» →</i>
+    <div class="b pl"><b>config/npcstudio</b><br>в папке игры<br>или сервера</div><i>— мод подхватит сам →</i>
+    <div class="b act"><b>NPC в мире</b><br>/npcstudio spawn</div>
+  </div>
+
+  <h3>Что умеют ваши NPC</h3>
+  <div class="two">
+    <ul>
+      <li><b>Выглядят</b> как игрок с любым скином или как моб: житель, ведьма, скелет, голем, кошка…</li>
+      <li><b>Носят снаряжение</b> — оружие, щит, броню.</li>
+      <li><b>Разговаривают</b> в отдельном окне: реплики, варианты ответа, ветвления.</li>
+      <li><b>Выдают задания</b> и следят за их выполнением, вручают награды.</li>
+    </ul>
+    <ul>
+      <li><b>Запоминают</b> ваши слова — другой NPC может на них отреагировать.</li>
+      <li><b>Ходят</b>: стоят дома, бродят рядом или патрулируют маршрут, следуют за игроком.</li>
+      <li><b>Торгуют</b> в привычном окне торговли.</li>
+      <li><b>Реагируют</b> на события: нажатие, удар, смерть, появление.</li>
+    </ul>
+  </div>
+
+  <h3>Главные понятия</h3>
+  <table>
+    <tr><th>Понятие</th><th>Что это</th></tr>
+    <tr><td>Проект</td><td class="wrap">Всё, над чем вы работаете: персонажи и задания. Файл <code>.npcproj</code>.</td></tr>
+    <tr><td>Пакет</td><td class="wrap">Готовый для игры проект в одном файле <code>.npcpack</code>. Создаётся кнопкой «Экспорт пакета».</td></tr>
+    <tr><td>Граф</td><td class="wrap">Схема из блоков и стрелок. У каждого персонажа два графа: «Диалоги» и «Поведение». Задания тоже показаны графом.</td></tr>
+    <tr><td>Блок</td><td class="wrap">Один шаг схемы: реплика NPC, ответ игрока, условие, действие, событие, задержка.</td></tr>
+    <tr><td>Условие</td><td class="wrap">Вопрос «да или нет?». У блока два выхода: <span style="color:var(--green)">да</span> и <span style="color:var(--red)">нет</span>.</td></tr>
+    <tr><td>Отметка</td><td class="wrap">Памятка, которая хранится у игрока, например «обещал_вере». Видна всем NPC.</td></tr>
+    <tr><td>Дом NPC</td><td class="wrap">Место, где NPC поставили командой. К нему он возвращается и рядом с ним бродит.</td></tr>
+  </table>
+</section>
+
+<!-- =================================================== 2 -->
+<section class="chapter" id="s2">
+  <h2><span class="n">2</span>Быстрый старт за 10 минут</h2>
+  <p class="lead">Самый короткий путь от пустого проекта до живого NPC. Подробности — в следующих главах.</p>
+  <ol class="steps">
+    <li><b>Откройте NPC Studio</b> ярлыком «NPC Studio» на рабочем столе. Откроется пример с торговцем Элиасом.</li>
+    <li><b>Создайте проект:</b> кнопка «Новый проект» вверху. Введите название и имя персонажа на вкладке «Персонаж».</li>
+    <li><b>Напишите диалог:</b> вкладка «Диалоги» → «Добавить блок» → «Реплика NPC». Справа впишите текст. Добавьте пару «Ответов игрока» и соедините: потяните от точки справа у реплики к точке слева у ответа.</li>
+    <li><b>Проверьте:</b> кнопка «Проверить диалог» — пройдите разговор сами. Внизу экрана не должно быть ошибок.</li>
+    <li><b>Отправьте в игру:</b> зелёная кнопка <b>«В игру»</b> вверху (или <kbd>Ctrl</kbd>+<kbd>Enter</kbd>). В первый раз Studio попросит выбрать папку игры — ту, где лежат <code>mods</code> и <code>config</code> (для тестового Minecraft — <code>NPC_mod_Minecraft\mod\run</code>).</li>
+    <li><b>В игре</b> мод сам загрузит пакет за пару секунд и напишет в чат «Пакеты обновлены». Поставьте NPC:
+<pre>/npcstudio spawn Имя персонажа</pre></li>
+    <li><b>Нажмите правой кнопкой мыши</b> по NPC — откроется разговор.</li>
+  </ol>
+  <div class="box ok"><b class="h">Получилось?</b>Дальше попробуйте рецепты из главы 13: квест, торговец, стражник с патрулём. Каждый занимает 5–10 минут.</div>
+  <div class="box tip"><b class="h">Поменяли проект?</b>Просто снова нажмите «В игру». Мод заметит новый файл и обновит уже поставленных NPC — ставить их заново не нужно. Игра может быть запущена.</div>
+  <div class="box note"><b class="h">Без кнопки</b>«Экспорт пакета» сохраняет файл куда угодно — например, чтобы переслать его или положить на сервер вручную. Положенный в <code>config\npcstudio</code> файл мод тоже подхватит сам; команда <code>/npcstudio reload</code> по-прежнему работает.</div>
+</section>
+
+<!-- =================================================== 3 -->
+<section class="chapter" id="s3">
+  <h2><span class="n">3</span>Установка</h2>
+
+  <h3 id="s3-1">Редактор и ярлык</h3>
+  <p>NPC Studio не требует установки и интернета. Запускайте ярлыком <b>«NPC Studio»</b> на рабочем столе. Ярлык всегда открывает самую свежую сборку из папки:</p>
+  <pre>NPC_mod_Minecraft\editor\release\NPC-Studio-win32-x64\NPC-Studio.exe</pre>
+  <div class="box warn"><b class="h">Не переносите EXE отдельно</b>Программе нужны все файлы своей папки. Если нужен ещё один ярлык — создайте его, а не копируйте exe.</div>
+
+  <h3 id="s3-2">Тестовый Minecraft — самый простой способ проверить</h3>
+  <p>Отдельный Minecraft 1.20.1 с модом, который не трогает вашу обычную игру и не требует входа в аккаунт.</p>
+  <ol class="steps">
+    <li>Откройте папку <code>NPC_mod_Minecraft\mod</code>, в адресной строке проводника наберите <code>cmd</code> и нажмите Enter.</li>
+    <li>Введите <code>build.cmd runClient</code>. Первый запуск занимает пару минут.</li>
+    <li>Создайте мир: «Творческий» режим, читы включены. Примеры уже лежат в <code>mod\run\config\npcstudio</code>.</li>
+  </ol>
+
+  <h3 id="s3-3">Обычный Minecraft</h3>
+  <ol class="steps">
+    <li>Скачайте установщик Fabric с <b>fabricmc.net</b> (Use → Installer), выберите <b>Client</b>, версию <b>1.20.1</b>, нажмите Install.</li>
+    <li>В лаунчере: «Установки» → профиль <code>fabric-loader-1.20.1</code> → «Папка игры» — укажите <b>отдельную папку</b>, например <code>…\AppData\Roaming\.minecraft-npcstudio</code>.</li>
+    <li>Запустите профиль один раз и закройте игру.</li>
+    <li>Скопируйте содержимое папки <code>NPC_mod_Minecraft\install</code> в папку игры: <code>mods</code> → <code>mods</code>, <code>config</code> → <code>config</code>.</li>
+  </ol>
+  <div class="box warn"><b class="h">Почему отдельная папка игры</b>Моды для 1.20.1 в общей папке <code>mods</code> сломают профили для других версий Minecraft.</div>
+
+  <h3 id="s3-4">Сервер</h3>
+  <ul>
+    <li><b>На сервере:</b> Fabric 1.20.1, в <code>mods</code> — <code>npcstudio-&lt;версия&gt;.jar</code> (старый файл мода удалите) и Fabric API; пакеты — в <code>config/npcstudio</code> сервера.</li>
+    <li><b>У каждого игрока:</b> тот же мод и Fabric API. Пакеты игрокам не нужны.</li>
+    <li>Команды создания и настройки NPC доступны операторам сервера (уровень 2).</li>
+  </ul>
+  <table>
+    <tr><th>Что нужно</th><th>Версия</th></tr>
+    <tr><td>Minecraft</td><td>1.20.1</td></tr>
+    <tr><td>Fabric Loader</td><td>0.15.6 или новее</td></tr>
+    <tr><td>Fabric API</td><td>0.92.2+1.20.1 (лежит в папке <code>install\mods</code>)</td></tr>
+    <tr><td>Java</td><td>17 (лаунчер Minecraft ставит её сам)</td></tr>
+  </table>
+</section>
+
+<!-- =================================================== 4 -->
+<section class="chapter" id="s4">
+  <h2><span class="n">4</span>Окно NPC Studio</h2>
+  <h3 id="s4-1">Части окна</h3>
+  <div class="mock">
+    <div class="top"><span><span class="lbl">1</span>NPC STUDIO · Проекты › Тень над Ольховкой</span><span>Новый · Открыть · ⚙ · <b style="color:#7fd1a0">В игру</b> · Сохранить · <b style="color:#d6aa69">Экспорт пакета</b></span></div>
+    <div class="row" style="grid-template-columns:150px 1fr 170px">
+      <div><span class="lbl">2</span>ОБОЗРЕВАТЕЛЬ<br><br>Название проекта<br>🔍 Найти персонажа<br><br>Персонажи +<br>• Мирон<br>• Вера<br><br>Задания +<br>• Ночные гости</div>
+      <div><span class="lbl">3</span>Элиас │ Диалоги · Поведение · Квесты · Персонаж · ▷ Проверить диалог<br><br><span class="lbl">4</span>[+ Добавить блок]  🔍 Поиск по графу<br><br>&nbsp;&nbsp;▢ Реплика → ▢ Ответ → ▢ Условие ⟨да/нет⟩</div>
+      <div><span class="lbl">5</span>СВОЙСТВА<br><br>Название блока<br>Текст реплики<br>Параметры<br>Связи<br>ID</div>
+    </div>
+    <div class="bottom"><span class="lbl">6</span>Локальный режим · Все изменения сохранены · Нет ошибок</div>
+  </div>
+  <table>
+    <tr><th>№</th><th>Часть</th><th>Что там</th></tr>
+    <tr><td>1</td><td>Верхняя панель</td><td class="wrap">Новый проект, открыть, папка игры (⚙), <b>«В игру»</b>, сохранить, экспорт пакета. Точка рядом с названием — есть несохранённые изменения.</td></tr>
+    <tr><td>2</td><td>Обозреватель</td><td class="wrap">Название проекта, список персонажей и заданий, кнопки «+». Внизу — сводка ошибок.</td></tr>
+    <tr><td>3</td><td>Вкладки</td><td class="wrap">Слева — имя персонажа, затем Диалоги, Поведение, Квесты, Персонаж. Справа — отмена, повтор и «Проверить диалог».</td></tr>
+    <tr><td>4</td><td>Полотно</td><td class="wrap">Блоки и стрелки. «Добавить блок», поиск по графу, миникарта в углу. Большой граф открывается у стартового блока в читаемом масштабе; весь граф — кнопка ⛶ внизу слева.</td></tr>
+    <tr><td>5</td><td>Свойства</td><td class="wrap">Настройки выбранного блока или связи: текст, параметры, «Сделать началом диалога», список связей. Если выделено несколько блоков — кнопки «Копировать», «Дублировать», «Удалить».</td></tr>
+    <tr><td>6</td><td>Строка состояния</td><td class="wrap">Сохранено ли, имя файла, количество ошибок (нажмите — откроется список).</td></tr>
+  </table>
+
+  <h3 id="s4-2">Работа с графом</h3>
+  <table>
+    <tr><th>Действие</th><th>Как сделать</th></tr>
+    <tr><td>Добавить блок</td><td class="wrap">«Добавить блок» → выбрать тип. Блок появится в центре экрана.</td></tr>
+    <tr><td>Настроить блок</td><td class="wrap">Щёлкнуть по нему — настройки откроются справа.</td></tr>
+    <tr><td>Соединить</td><td class="wrap">Потянуть от точки <b>справа</b> у первого блока к точке <b>слева</b> у второго. У условия две точки: «да» и «нет».</td></tr>
+    <tr><td>Перенаправить связь</td><td class="wrap">Потянуть за конец линии (у стрелки или у начала) и бросить на другой блок. Правила те же, что при соединении.</td></tr>
+    <tr><td>Удалить связь</td><td class="wrap">Щёлкнуть по стрелке → «Удалить связь» (или <kbd>Delete</kbd>).</td></tr>
+    <tr><td>Удалить / копировать блок</td><td class="wrap">Кнопки корзины и копирования над свойствами, или <kbd>Delete</kbd>.</td></tr>
+    <tr><td>Двигать полотно</td><td class="wrap">Правая или средняя кнопка мыши; миникарту тоже можно таскать.</td></tr>
+    <tr><td>Масштаб</td><td class="wrap">Колесо мыши.</td></tr>
+    <tr><td>Выделить несколько</td><td class="wrap">Зажать <kbd>Shift</kbd> и обвести рамкой, или щёлкать с <kbd>Ctrl</kbd>. <kbd>Ctrl</kbd>+<kbd>A</kbd> — все блоки. Выделенные блоки двигаются вместе.</td></tr>
+    <tr><td>Упорядочить</td><td class="wrap">Кнопка над полотном раскладывает блоки слева направо по ветвям. <kbd>Ctrl</kbd>+<kbd>Z</kbd> вернёт как было.</td></tr>
+    <tr><td>Заметки и рамки</td><td class="wrap">«Добавить блок» → «Заметка» (жёлтый листок для себя) или «Рамка» (подписанная область; растягивается за края, блоки внутри переезжают вместе с ней). В игру не попадают.</td></tr>
+    <tr><td>Сценарий</td><td class="wrap">Весь диалог персонажа нумерованным текстом: удобно вычитывать и править прямо там. Сверху — поиск и «Заменить всё» по всему проекту.</td></tr>
+    <tr><td>Копировать и вставить</td><td class="wrap"><kbd>Ctrl</kbd>+<kbd>C</kbd>, затем <kbd>Ctrl</kbd>+<kbd>V</kbd> — блоки вставятся в открытый граф вместе со связями между ними. Можно вставлять другому персонажу (диалог — в диалог, поведение — в поведение). Задания копируются так же.</td></tr>
+  </table>
+
+  <h3 id="s4-3">Горячие клавиши</h3>
+  <table>
+    <tr><th>Клавиши</th><th>Действие</th></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Сохранить проект</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Отправить пакет в игру</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Отменить (до 60 шагов; текст, набранный подряд в одном поле, — один шаг)</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Повторить</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Копировать / вставить выделенные блоки</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Дублировать выделенное рядом</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Выделить все блоки графа</td></tr>
+    <tr><td><kbd>Delete</kbd></td><td>Удалить выделенные блоки или связь</td></tr>
+  </table>
+
+  <h3 id="s4-4">Файлы и сохранение</h3>
+  <ul>
+    <li><b><code>.npcproj</code></b> — проект для работы. Обычный текст (JSON), его можно хранить и пересылать.</li>
+    <li><b>«В игру»</b> записывает пакет прямо в <code>config\npcstudio</code> выбранной папки игры. Сменить папку — кнопка ⚙ рядом. Если проект переименовать, старый файл заменится новым, а не останется вторым.</li>
+    <li><b><code>.npcpack</code></b> — пакет для игры. Экспорт запрещён, пока в проекте есть <b>ошибки</b>; предупреждения не мешают.</li>
+    <li>Studio открывает оба формата. Размер — до 8 МБ.</li>
+    <li><b>Автокопия:</b> изменения постоянно записываются в резервную копию. После сбоя Studio предложит восстановить работу.</li>
+    <li>При закрытии, создании или открытии другого проекта Studio спросит, сохранить ли изменения.</li>
+  </ul>
+</section>
+
+<!-- =================================================== 5 -->
+<section class="chapter" id="s5">
+  <h2><span class="n">5</span>Карточка персонажа</h2>
+  <p class="lead">Вкладка «Персонаж». Все поля, кроме имени, можно оставить по умолчанию — NPC всё равно будет работать.</p>
+
+  <h3 id="s5-1">Основное и внешность</h3>
+  <table>
+    <tr><th>Поле</th><th>Что задаёт</th></tr>
+    <tr><td>Имя, роль</td><td class="wrap">Имя видно над головой и в окне разговора. Роль — подсказка для вас.</td></tr>
+    <tr><td>Здоровье</td><td class="wrap">Сколько урона выдержит. В Minecraft максимум 1024.</td></tr>
+    <tr><td>Скорость</td><td class="wrap"><code>0.25</code> — шаг игрока, <code>0</code> — NPC никуда не ходит.</td></tr>
+    <tr><td>Цвет</td><td class="wrap">Цвет имени и рамки портрета в окне разговора; цвет блоков в редакторе.</td></tr>
+    <tr><td>Модель</td><td class="wrap">«Игрок» или моб из списка: житель, ведьма, разбойник, зомби, скелет, пиглин, голем, эндермен, лиса, кошка… «Другой моб…» — любой id, например <code>minecraft:camel</code>.</td></tr>
+    <tr><td>Скин</td><td class="wrap">Только для модели «Игрок». Встроенные: <code>minecraft:player/steve</code>, <code>alex</code>, <code>ari</code>, <code>efe</code>, <code>kai</code>, <code>makena</code>, <code>noor</code>, <code>sunny</code>, <code>zuri</code>. Или путь к текстуре из ресурс-пака: <code>namespace:textures/….png</code>.</td></tr>
+    <tr><td>Тонкие руки</td><td class="wrap">Для скинов в стиле Alex.</td></tr>
+    <tr><td>Хитбокс</td><td class="wrap">Как у выбранной модели: у кошки маленький, у голема большой.</td></tr>
+    <tr><td>Невидимый</td><td class="wrap">Модель, снаряжение и тень не видны, но с NPC можно говорить и торговать: «голос» за дверью, невидимый страж. В диалоге вместо портрета — свиток.</td></tr>
+    <tr><td>Скрыть имя</td><td class="wrap">Без имени и значков над головой. Игроки в творческом режиме имя всё равно видят, чтобы найти NPC.</td></tr>
+  </table>
+  <div class="box note"><b class="h">Про модели мобов</b>Хитбокс (область, по которой можно попасть) у всех NPC размером с игрока — даже у кошки и голема.</div>
+
+  <h3 id="s5-2">Снаряжение</h3>
+  <p>Шесть слотов: правая и левая рука, голова, тело, ноги, ступни. Пишите id предмета — список подскажет: <code>minecraft:iron_sword</code>, <code>minecraft:shield</code>, <code>minecraft:diamond_helmet</code>… Пусто — ничего. Снаряжение видно в игре и <b>не выпадает</b> при смерти.</p>
+
+  <h3 id="s5-3">Выживание</h3>
+  <table>
+    <tr><th>Настройка</th><th>Как работает</th></tr>
+    <tr><td>Неуязвим</td><td class="wrap">Урон не проходит. Событие «Получен урон» всё равно срабатывает — NPC может возмутиться.</td></tr>
+    <tr><td>Возрождаться</td><td class="wrap">После смерти NPC появится у себя дома через указанное число секунд (1–3600). Ожидание переживает перезапуск сервера.</td></tr>
+  </table>
+  <div class="box tip"><b class="h">Как убрать NPC навсегда</b><code>/npcstudio remove</code> рядом с ним или <code>/kill</code>. Так NPC не возрождается.</div>
+
+  <h3 id="s5-4">Движение</h3>
+  <table>
+    <tr><th>Режим</th><th>Поведение</th></tr>
+    <tr><td>Стоит на месте</td><td class="wrap">Стоит дома. Если его сдвинуть — вернётся.</td></tr>
+    <tr><td>Бродит рядом с домом</td><td class="wrap">Гуляет в радиусе 1–64 блоков от дома, не лезет в горы и пещеры.</td></tr>
+    <tr><td>Ходит по маршруту</td><td class="wrap">Обходит точки по кругу, на каждой ждёт 2 секунды. Точки ставятся в игре (глава 12).</td></tr>
+  </table>
+  <ul>
+    <li><b>Дом</b> — место, где NPC поставили. Перенести: <code>/npcstudio home Имя</code>.</li>
+    <li>Пока игрок разговаривает или торгует с NPC, тот стоит и смотрит на игрока.</li>
+    <li>Действие «Следовать за игроком» перебивает режим, пока не прозвучит «Вернуться домой».</li>
+  </ul>
+
+  <h3 id="s5-5">Звуки</h3>
+  <table>
+    <tr><th>Звук</th><th>Когда</th></tr>
+    <tr><td>Фоновый</td><td class="wrap">Время от времени, примерно раз в указанное число секунд. Пусто — тишина.</td></tr>
+    <tr><td>При начале разговора</td><td class="wrap">Когда игрок открывает диалог.</td></tr>
+    <tr><td>При ударе / при смерти</td><td class="wrap">Пусто — обычный звук.</td></tr>
+  </table>
+  <p>Подойдёт любой id звука Minecraft, например <code>minecraft:entity.villager.ambient</code> — в поле есть подсказки.</p>
+
+  <h3 id="s5-6">Торговля</h3>
+  <p>«Добавить товар» и заполните строку:</p>
+  <table>
+    <tr><th>Поле</th><th>Смысл</th></tr>
+    <tr><td>Цена</td><td class="wrap">Что отдаёт игрок, например <code>minecraft:emerald</code> × 3.</td></tr>
+    <tr><td>+ вторая цена</td><td class="wrap">Необязательный второй предмет.</td></tr>
+    <tr><td>Игрок получает</td><td class="wrap">Товар и количество (1–64).</td></tr>
+    <tr><td>Запас</td><td class="wrap">Сколько раз можно купить до пополнения. <code>0</code> — без ограничений.</td></tr>
+    <tr><td>Пополнять каждые</td><td class="wrap">Через сколько минут игрового времени запас восстановится. <code>0</code> — никогда.</td></tr>
+  </table>
+  <p>В игре открывается обычное окно торговли Minecraft. Открыть его можно действием <b>«Открыть торговлю»</b> в диалоге или поведении. Если у NPC нет диалога, торговля откроется сама по нажатию.</p>
+  <p class="small">Чтобы NPC покупал у игрока, просто поменяйте местами: цена — товар игрока, «игрок получает» — изумруды.</p>
+</section>
+
+<!-- =================================================== 6 -->
+<section class="chapter" id="s6">
+  <h2><span class="n">6</span>Диалоги</h2>
+  <div class="legend">
+    <span style="border-color:#6e9fff;background:#eef3ff">Реплика NPC</span>
+    <span style="border-color:#4bb37a;background:#ecf8f1">Ответ игрока</span>
+    <span style="border-color:#d89a3c;background:#fdf4e6">Условие</span>
+    <span style="border-color:#9a78e0;background:#f3eefd">Действие</span>
+    <span style="border-color:#9aa3ae;background:#f2f4f6">Конец диалога</span>
+  </div>
+  <h3>Как читается граф</h3>
+  <p>Разговор начинается с блока, помеченного <b>● СТАРТ</b>. NPC говорит реплику, игрок выбирает ответ, по стрелке разговор идёт дальше. Условия и действия выполняются сами, незаметно для игрока.</p>
+  <div class="graph">
+    <div class="b npc">NPC: «Есть работа»</div><i>→</i><div class="b pl">«Берусь»</div><i>→</i><div class="b act">Выдать задание</div><i>→</i><div class="b npc">«Удачи!»</div>
+  </div>
+
+  <h3>Правила связей</h3>
+  <ul>
+    <li><b>Ответ игрока</b> может идти только после реплики NPC.</li>
+    <li>У <b>реплики NPC</b> — либо ответы игрока (до 9 удобно выбирать клавишами), либо <b>одна</b> стрелка дальше. Тогда в игре появится «Продолжить».</li>
+    <li>Реплика без стрелок — последняя: в игре будет «Закончить разговор».</li>
+    <li>У <b>условия</b> два выхода: «да» и «нет». Подключайте оба.</li>
+    <li><b>Началом</b> может быть реплика NPC или условие: выберите блок → «Сделать началом диалога».</li>
+    <li>Стрелки могут вести назад — например, «Кто тут живёт?» → рассказ → снова приветствие.</li>
+  </ul>
+
+  <h3>Условие в начале — разный разговор в разных ситуациях</h3>
+  <p>Поставьте условие (или цепочку условий) началом диалога — и NPC будет начинать разговор по-разному:</p>
+  <div class="tree">
+    <div class="graph"><div class="b cond">Цель задания выполнена?</div><i class="y">да →</i><div class="b npc">«Спасибо! Держи награду»</div></div>
+    <div class="graph"><i class="no">нет →</i><div class="b cond">Задание активно?</div><i class="y">да →</i><div class="b npc">«Как успехи?»</div></div>
+    <div class="graph"><i class="no">нет →</i><div class="b npc">Обычное приветствие</div></div>
+  </div>
+
+  <h3 id="s6-answers">Ответ, который появляется только при условии</h3>
+  <p>Выберите блок «Ответ игрока» → в свойствах <b>«Показывать ответ»</b> → «Только если: …» и настройте условие. Пока условие не выполнено, игрок этот ответ просто не видит. Галочка <b>«Наоборот»</b> скрывает ответ, когда условие выполнено.</p>
+  <div class="graph"><div class="b npc">NPC: «Слушаю тебя»</div><i>→</i><div class="b pl">«Расскажи о деревне»</div><div class="b pl">«Я принёс амулет» <span class="small">· если есть отметка нашёл_амулет</span></div></div>
+  <ul>
+    <li>На полотне у такого ответа видна жёлтая пометка «Если: …».</li>
+    <li>Подходит любое условие из главы 8: задание, отметка, предмет, уровень, время суток…</li>
+    <li>В предпросмотре скрытые ответы тоже не показываются. Условия вроде «есть предмет» отмечаются галочкой справа.</li>
+    <li>Если у реплики все ответы скрыты, игроку останется «Закончить разговор».</li>
+  </ul>
+
+  <ul>
+    <li><b>Несколько условий сразу.</b> Под условием (у блока «Условие» и у ответа) есть кнопка «Ещё условие». Выберите, как их сочетать: <b>все должны выполняться (И)</b> или <b>достаточно одного (ИЛИ)</b>.</li>
+    <li><b>Показывать запертым.</b> Вместо того чтобы прятать ответ, его можно показать серым с подписью, например «(нужно 3 железных слитка)». Выбрать его нельзя, пока условие не выполнено.</li>
+  </ul>
+
+  <h3 id="s6-memory">Память и переменные</h3>
+  <ul>
+    <li><b>Мод сам запоминает</b>, какие реплики игрок видел и какие ответы выбирал. Уже выбранные ответы в игре выглядят бледнее — игрок видит, что уже спрашивал.</li>
+    <li><b>Только один раз</b> — галочка у ответа: после выбора он пропадает навсегда («Дай денег» не спросишь дважды).</li>
+    <li>Условие <b>«Игрок уже видел / выбирал»</b> — выберите реплику или ответ из списка (любого персонажа). Так NPC может сказать «Мы это уже обсуждали».</li>
+    <li><b>Переменные</b> — числа у игрока, общие для всех NPC: «доверие_веры», «страх», «долг». Действие <b>«Изменить переменную»</b>: прибавить, отнять или сделать равной. Условие <b>«Переменная»</b>: не меньше, больше, равна… Значение можно вставить в текст: <code>{var:доверие_веры}</code>.</li>
+  </ul>
+  <div class="graph"><div class="b pl">«Обещаю молчать»</div><i>→</i><div class="b act">доверие_веры +1</div></div>
+  <div class="tree"><div class="graph"><div class="b cond">доверие_веры ≥ 2?</div><i class="y">да →</i><div class="b npc">«Тебе я расскажу всё»</div></div><div class="graph"><i class="no">нет →</i><div class="b npc">«Я тебя едва знаю»</div></div></div>
+
+  <h3 id="s6-check">Проверки навыка</h3>
+  <p>У ответа включите <b>«Это проверка с шансом»</b>: название («Убеждение»), базовый шанс и, по желанию, бонус от переменной. У ответа появятся два выхода — <span style="color:var(--green)">успех</span> и <span style="color:var(--red)">провал</span>. Игрок видит шанс заранее: <code>[Убеждение 60%] Отдай ключ</code>, а после выбора — «Успех» или «Провал» над панелью быстрого доступа.</p>
+  <p class="small">Шанс = базовый + переменная × «% за единицу», но всегда от 5 до 95 %. Если включить проверку у ответа, уже существующая связь станет выходом «успех».</p>
+
+  <h3 id="s6-voice">Кто говорит, варианты, оформление</h3>
+  <ul>
+    <li><b>Кто говорит</b> (в свойствах реплики): этот персонаж, <b>рассказчик</b> — текст курсивом без имени и портрета («<i>Вера понижает голос…</i>») — или другой NPC проекта, например Мирон перебивает Веру. Если тот стоит рядом, в окне будет его портрет.</li>
+    <li><b>Варианты текста</b> — у реплики можно добавить несколько текстов, в игре выбирается случайный. Приветствие не повторяется слово в слово.</li>
+    <li><b>Оформление:</b> <code>*курсив*</code>, <code>**жирный**</code>, <code>[красный]цвет[/]</code> (также золотой, жёлтый, зелёный, голубой, синий, фиолетовый, серый, белый).</li>
+    <li><b>Звук реплики</b> — проигрывается, когда она появляется. <b>Голос персонажа</b> (карточка персонажа → «Звуки») — короткий звук каждые несколько букв, пока текст печатается.</li>
+  </ul>
+
+  <h3 id="s6-jump">Переходы и продолжение разговора</h3>
+  <ul>
+    <li>Блок <b>«Переход»</b> продолжает разговор в другом месте: в другой ветке этого же диалога или в диалоге другого персонажа. Удобно для общих кусков («торг», «слухи»), которые нужны нескольким NPC: говорит по-прежнему тот, с кем беседует игрок.</li>
+    <li><b>«Продолжать с места, где разговор оборвался»</b> — настройка диалога (щёлкните по пустому месту полотна, справа «Настройки диалога»). Если игрок ушёл посреди разговора, в следующий раз NPC продолжит с той же реплики.</li>
+  </ul>
+
+  <h3 id="s6-skills">Навыки персонажа</h3>
+  <p>У игрока есть навыки, которые он прокачивает сам. В мод встроены 10 навыков, у каждого своя карточка с рисунком:</p>
+  <table>
+    <tr><th>Навык</th><th>Что даёт</th></tr>
+    <tr><td>Логика</td><td class="wrap">анализ фактов и поиск противоречий</td></tr>
+    <tr><td>Энциклопедия</td><td class="wrap">знания об истории, мире и событиях</td></tr>
+    <tr><td>Внимательность</td><td class="wrap">обнаружение скрытых деталей и улик</td></tr>
+    <tr><td>Убеждение</td><td class="wrap">влияние на решения собеседников</td></tr>
+    <tr><td>Авторитет</td><td class="wrap">давление, угрозы и запугивание</td></tr>
+    <tr><td>Обман</td><td class="wrap">ложь, блеф и манипуляции</td></tr>
+    <tr><td>Эмпатия</td><td class="wrap">понимание чувств и мотивов людей</td></tr>
+    <tr><td>Интуиция</td><td class="wrap">предчувствия и неочевидные догадки</td></tr>
+    <tr><td>Оккультизм</td><td class="wrap">знания о магии, культах и сверхъестественном</td></tr>
+    <tr><td>Удача</td><td class="wrap">неожиданные возможности и благоприятные исходы проверок</td></tr>
+  </table>
+  <p>На вкладке <b>«Навыки»</b> можно поменять описание, стартовое значение и максимум. Название на карточке нарисовано, поэтому переименование видно только в тексте. Добавленный вручную навык получит пустую карточку со своим названием.</p>
+  <ul>
+    <li><b>Очки.</b> Каждый игрок начинает со свободными очками (по умолчанию 3). Ещё очки дают награда за задание («Очки навыков») и действие <b>«Дать очки навыков»</b>. Игрок вкладывает их сам в <b>окне персонажа — клавиша K</b>.</li>
+    <li><b>Действие «Изменить навык»</b> поднимает навык напрямую — например, прочитанная книга даёт «Энциклопедия +1».</li>
+    <li><b>Условие «Навык не меньше»</b> — ветвление. У ответа с таким условием игрок видит требование: <code>[Авторитет 4] «Открой ворота!»</code>; с «показывать запертым» ответ виден серым, пока навыка мало.</li>
+    <li><b>Проверка навыка</b> у ответа: выберите навык и «% за уровень» — шанс растёт с прокачкой: <code>[Убеждение 60%]</code>.</li>
+    <li><b>Пассивная проверка</b> у реплики (обычно рассказчика): реплика появляется сама, если навык не меньше N, — «<i>[Внимательность] Ты замечаешь свежую землю на её сапогах.</i>». Иначе разговор идёт дальше, будто её нет. У такой реплики не должно быть ответов — только переход дальше.</li>
+  </ul>
+
+  <h3>Текст</h3>
+  <ul>
+    <li><code>{player}</code> заменяется именем игрока, <code>{npc}</code> — именем персонажа, <code>{var:имя}</code> — значением переменной.</li>
+    <li>Ответ в скобках, например <code>(Покачать головой)</code>, показывается как действие, без кавычек.</li>
+  </ul>
+</section>
+
+<!-- =================================================== 7 -->
+<section class="chapter" id="s7">
+  <h2><span class="n">7</span>Поведение</h2>
+  <p class="lead">Граф «Поведение» отвечает на вопрос «что делает NPC, когда…». Каждая цепочка начинается с <b>события</b>.</p>
+  <table>
+    <tr><th>Событие</th><th>Когда срабатывает</th></tr>
+    <tr><td>Игрок взаимодействует</td><td class="wrap">Игрок нажал правой кнопкой по NPC.</td></tr>
+    <tr><td>Появление NPC</td><td class="wrap">При каждой загрузке NPC в мир (появление, вход в игру, приход в чанк).</td></tr>
+    <tr><td>Обновление</td><td class="wrap">20 раз в секунду. Используйте осторожно, лучше с условием «Случайно».</td></tr>
+    <tr><td>Получен урон</td><td class="wrap">По NPC ударили (даже если он неуязвим).</td></tr>
+    <tr><td>Смерть NPC</td><td class="wrap">NPC погиб.</td></tr>
+  </table>
+  <div class="tree"><div class="graph"><div class="b ev">Получен урон</div><i>→</i><div class="b cond">Здоровье ниже 10?</div><i class="y">да →</i><div class="b act">Сказать «Стража!»</div></div><div class="graph"><i class="no">нет →</i><div class="b act">Сказать «Ай!»</div></div></div>
+  <ul>
+    <li><b>Задержка</b> — пауза в тиках (20 тиков = 1 секунда, до 72000). При выгрузке NPC отложенные шаги пропадают.</li>
+    <li>Циклы в поведении запрещены — Studio не даст их создать.</li>
+    <li><b>Важно:</b> если в поведении есть событие «Игрок взаимодействует», нажатие делает только то, что в цепочке. Добавьте действие «Открыть диалог», если нужен и разговор. Если такого события нет — нажатие просто открывает диалог (или торговлю, если диалога нет).</li>
+  </ul>
+</section>
+
+<!-- =================================================== 8 -->
+<section class="chapter" id="s8">
+  <h2><span class="n">8</span>Условия и действия: справочник</h2>
+  <p>Доступны и в диалогах, и в поведении (кроме отмеченных).</p>
+  <h3>Условия</h3>
+  <table>
+    <tr><th>Условие</th><th>«Да», если…</th><th>В предпросмотре</th></tr>
+    <tr><td>Задание активно</td><td class="wrap">игрок взял задание и ещё не сдал</td><td>авто</td></tr>
+    <tr><td>Цель задания выполнена</td><td class="wrap">задание активно и цель уже достигнута</td><td>авто</td></tr>
+    <tr><td>Задание выполнено</td><td class="wrap">задание сдано</td><td>авто</td></tr>
+    <tr><td>Есть отметка</td><td class="wrap">у игрока есть эта отметка</td><td>авто</td></tr>
+    <tr><td>Переменная</td><td class="wrap">число у игрока не меньше / больше / равно N…</td><td>авто</td></tr>
+    <tr><td>Игрок уже видел / выбирал</td><td class="wrap">игрок видел эту реплику или выбирал этот ответ</td><td>авто</td></tr>
+    <tr><td>У игрока есть предмет</td><td class="wrap">в инвентаре не меньше N штук</td><td>вручную</td></tr>
+    <tr><td>Время суток</td><td class="wrap">сейчас день (или ночь)</td><td>вручную</td></tr>
+    <tr><td>Идёт дождь</td><td class="wrap">в мире дождь или гроза</td><td>вручную</td></tr>
+    <tr><td>Уровень игрока не меньше</td><td class="wrap">уровень опыта ≥ N</td><td>вручную</td></tr>
+    <tr><td>Случайно</td><td class="wrap">выпал шанс N %</td><td>вручную</td></tr>
+    <tr><td>Здоровье NPC ниже</td><td class="wrap">у NPC меньше N здоровья</td><td>авто</td></tr>
+  </table>
+  <h3>Действия</h3>
+  <table>
+    <tr><th>Действие</th><th>Что делает</th></tr>
+    <tr><td>Произнести реплику</td><td class="wrap">Пишет текст в чат всем в радиусе 16 блоков.</td></tr>
+    <tr><td>Открыть диалог</td><td class="wrap">Только в поведении: начинает разговор.</td></tr>
+    <tr><td>Открыть торговлю</td><td class="wrap">Завершает разговор и открывает окно торговли.</td></tr>
+    <tr><td>Выдать / Завершить задание</td><td class="wrap">Завершается, только если цель выполнена (глава 9).</td></tr>
+    <tr><td>Изменить переменную</td><td class="wrap">Прибавить, отнять или задать число у игрока.</td></tr>
+    <tr><td>Поставить / Снять отметку</td><td class="wrap">Запоминает или забывает выбор игрока (глава 10).</td></tr>
+    <tr><td>Выдать предмет</td><td class="wrap">Кладёт в инвентарь (если места нет — бросает рядом).</td></tr>
+    <tr><td>Забрать предмет</td><td class="wrap">Забирает сколько есть, но не больше N. Проверьте заранее условием «Есть предмет».</td></tr>
+    <tr><td>Телепортировать игрока</td><td class="wrap">В точку X Y Z.</td></tr>
+    <tr><td>Проиграть звук</td><td class="wrap">Любой звук в точке NPC.</td></tr>
+    <tr><td>Показать частицы</td><td class="wrap">Сердечки, ноты, искры, дым… над NPC.</td></tr>
+    <tr><td>Выполнить команду</td><td class="wrap">Любая команда сервера, от имени оператора, в точке NPC. <code>{player}</code> — имя игрока. Пример: <code>effect give {player} minecraft:speed 30</code>.</td></tr>
+    <tr><td>Следовать за игроком</td><td class="wrap">NPC идёт за игроком, пока не «Вернуться домой» или игрок не уйдёт дальше 48 блоков.</td></tr>
+    <tr><td>Вернуться домой</td><td class="wrap">Прекращает следование.</td></tr>
+    <tr><td>Изменить здоровье NPC</td><td class="wrap">Задаёт здоровье (не больше максимума).</td></tr>
+  </table>
+</section>
+
+<!-- =================================================== 9 -->
+<section class="chapter" id="s9">
+  <h2><span class="n">9</span>Задания</h2>
+  <p class="lead">Задания создаются на вкладке «Квесты» или кнопкой «+» у списка «Задания».</p>
+  <table>
+    <tr><th>Тип цели</th><th>Что настроить</th><th>Когда цель выполнена</th></tr>
+    <tr><td>Собрать предметы</td><td class="wrap">предмет и количество</td><td class="wrap">нужные предметы лежат в инвентаре; при сдаче их забирают</td></tr>
+    <tr><td>Победить существ</td><td class="wrap">тип существа (<code>minecraft:zombie</code>) и количество</td><td class="wrap">игрок победил столько существ после взятия задания</td></tr>
+    <tr><td>Поговорить</td><td class="wrap">персонаж из списка</td><td class="wrap">игрок нажал на этого персонажа</td></tr>
+    <tr><td>Дойти до места</td><td class="wrap">X, Y, Z и радиус</td><td class="wrap">игрок оказался в радиусе точки (обычный мир)</td></tr>
+  </table>
+  <ul>
+    <li><b>Награда:</b> предмет, количество и опыт — выдаются при сдаче.</li>
+    <li><b>Следующее задание:</b> выдаётся сразу после сдачи. Можно соединить задания стрелками на вкладке «Квесты». Циклы запрещены.</li>
+    <li>Игрок видит свои задания командой <code>/npcstudio quests</code>, прогресс — над панелью быстрого доступа.</li>
+    <li>Координаты для «Дойти до места»: встаньте в нужное место и выполните <code>/npcstudio pos</code> — щелчок по координатам копирует их.</li>
+  </ul>
+  <h3>Как выдать и принять задание</h3>
+  <p>Задание <b>выдаёт</b> действие «Выдать задание», а <b>принимает</b> действие «Завершить задание». Оно сработает, только если цель выполнена — иначе игрок увидит, сколько ещё осталось. Поэтому перед сдачей ставьте условие «Цель задания выполнена» (см. рецепт 1).</p>
+</section>
+
+<!-- =================================================== 10 -->
+<section class="chapter" id="s10">
+  <h2><span class="n">10</span>Отметки игрока — память о выборе</h2>
+  <p class="lead">Отметка — это слово-памятка, которое хранится у игрока. Все NPC проекта видят одни и те же отметки. Так один персонаж узнаёт, что игрок сказал другому.</p>
+  <ul>
+    <li><b>Поставить отметку</b> — после ответа игрока: «Обещаю молчать» → отметка <code>обещал_вере</code>.</li>
+    <li><b>Есть отметка</b> — условие у другого NPC: <code>обещал_вере</code>? да → одна реплика, нет → другая.</li>
+    <li><b>Снять отметку</b> — например, когда игрок извинился.</li>
+  </ul>
+  <div class="graph"><div class="b npc">Вера: «Не говори Мирону»</div><i>→</i><div class="b pl">«Обещаю молчать»</div><i>→</i><div class="b act">Отметка обещал_вере</div></div>
+  <div class="tree"><div class="graph"><div class="b cond">Мирон: есть обещал_вере?</div><i class="y">да →</i><div class="b npc">«Ты что-то скрываешь…»</div></div><div class="graph"><i class="no">нет →</i><div class="b npc">«Спасибо за правду»</div></div></div>
+  <div class="box tip"><b class="h">Советы</b>Называйте отметки понятно: <code>нагрубил_вере</code>, <code>знает_тайну</code>. Название — до 60 символов. Уже использованные отметки подсказываются в поле. Посмотреть свои отметки в игре — <code>/npcstudio flags</code>.</div>
+</section>
+
+<!-- =================================================== 11 -->
+<section class="chapter" id="s11">
+  <h2><span class="n">11</span>Проверка проекта и предпросмотр</h2>
+  <h3>Проверка</h3>
+  <p>Studio проверяет проект постоянно. Сводка — внизу слева и в строке состояния; нажмите на неё, чтобы открыть список. <b>Щелчок по проблеме переносит к нужному блоку.</b></p>
+  <table>
+    <tr><th>Тип</th><th>Примеры</th><th>Экспорт</th></tr>
+    <tr><td style="color:var(--red)"><b>Ошибка</b></td><td class="wrap">пустой текст реплики, не выбрано задание, неверный id предмета, нет начала диалога, нет товаров для «Открыть торговлю»</td><td>запрещён</td></tr>
+    <tr><td style="color:var(--gold)"><b>Предупреждение</b></td><td class="wrap">блок недостижим, у условия не подключён выход</td><td>разрешён</td></tr>
+  </table>
+  <h3>Предпросмотр «Проверить диалог»</h3>
+  <ul>
+    <li>Панель предпросмотра открывается справа, полотно остаётся видно. <b>Текущий блок подсвечивается зелёным</b>, а полотно само переезжает к нему — даже в диалог другого персонажа при «Переходе». Щелчок по реплике в журнале выделяет её блок.</li>
+    <li>Внизу — <b>тестовое состояние</b>: здоровье, статус заданий, переменные, отметки и «другие условия» (предмет, погода, шанс) галочками. Режим проверок навыка: случайно, всегда успех или всегда провал.</li>
+    <li>Предпросмотр помнит выбранные ответы, как игра: «один раз» пропадают, выбранные бледнеют. «Забыть всё» сбрасывает память.</li>
+    <li>«Начать заново» — пройти снова с теми же настройками. Предел — 100 переходов подряд, чтобы не зациклиться.</li>
+  </ul>
+  <div class="box note"><b class="h">Поведение не проигрывается</b>Предпросмотр показывает только диалоги. Поведение проверяйте в игре.</div>
+</section>
+
+<!-- =================================================== 12 -->
+<section class="chapter" id="s12">
+  <h2><span class="n">12</span>Мод в игре: команды и окна</h2>
+  <h3>Команды</h3>
+  <table>
+    <tr><th>Команда</th><th>Кто</th><th>Что делает</th></tr>
+    <tr><td><code>/npcstudio reload</code></td><td>оператор</td><td class="wrap">перечитать пакеты вручную (обычно не нужно: мод проверяет папку каждые 2 секунды)</td></tr>
+    <tr><td><code>/npcstudio list</code></td><td>оператор</td><td class="wrap">список загруженных NPC</td></tr>
+    <tr><td><code>/npcstudio spawn Имя</code></td><td>оператор</td><td class="wrap">поставить NPC на ваше место (это его дом)</td></tr>
+    <tr><td><code>/npcstudio remove</code></td><td>оператор</td><td class="wrap">убрать ближайшего NPC навсегда</td></tr>
+    <tr><td><code>/npcstudio home [Имя]</code></td><td>оператор</td><td class="wrap">перенести дом NPC сюда</td></tr>
+    <tr><td><code>/npcstudio route add [Имя]</code></td><td>оператор</td><td class="wrap">добавить точку маршрута там, где вы стоите</td></tr>
+    <tr><td><code>/npcstudio route show [Имя]</code></td><td>оператор</td><td class="wrap">показать маршрут</td></tr>
+    <tr><td><code>/npcstudio route clear [Имя]</code></td><td>оператор</td><td class="wrap">очистить маршрут</td></tr>
+    <tr><td><code>/npcstudio skills [игрок]</code></td><td>оператор</td><td class="wrap">навыки и свободные очки игрока</td></tr>
+    <tr><td><code>/npcstudio skill @a perception 5</code></td><td>оператор</td><td class="wrap">выставить навык (по его id)</td></tr>
+    <tr><td><code>/npcstudio skillpoints @a 2</code></td><td>оператор</td><td class="wrap">дать свободные очки навыков</td></tr>
+    <tr><td><code>/npcstudio info [имя]</code></td><td>оператор</td><td class="wrap">ближайший NPC: модель, хитбокс, видимость, здоровье, «дом»</td></tr>
+    <tr><td><code>/npcstudio pos</code></td><td>все</td><td class="wrap">ваши координаты (щелчок — скопировать)</td></tr>
+    <tr><td><code>/npcstudio quests</code></td><td>все</td><td class="wrap">ваши задания и прогресс</td></tr>
+    <tr><td><code>/npcstudio flags</code></td><td>оператор</td><td class="wrap">ваши отметки</td></tr>
+    <tr><td><code>/npcstudio resetquests @s</code></td><td>оператор</td><td class="wrap">сбросить задания и отметки игрока</td></tr>
+  </table>
+  <p class="small">Имена подсказываются клавишей <kbd>Tab</kbd>. Без имени команды <code>home</code> и <code>route</code> действуют на ближайшего NPC (до 32 блоков). У каждого NPC свой маршрут — маршруты друг другу не мешают.</p>
+
+  <h3>Окно разговора</h3>
+
+  <ul>
+    <li>Внизу экрана — деревянная рамка с репликой; слева над ней портрет говорящего (для рассказчика — свиток) и табличка с именем. Над рамкой — ответы: <b>тёмная полоса</b> — обычный, <b>золотая</b> — под курсором, <b>красная с замком</b> — запертый, <b>кубик</b> — проверка навыка, <b>глаз</b> — уже выбирали. Итог проверки показывается над текстом: ✓ успех или ✗ провал. Кнопка ✕ в углу заканчивает разговор.</li>
+    <li><b>Окно персонажа — клавиша K</b> (меняется в настройках управления): карточки навыков с рисунками и шкалой уровня под каждой. Нажатие на карточку вкладывает свободное очко — с золотой вспышкой. Описание навыка — при наведении.</li>
+    <li><b>Значки над головами NPC:</b> «!» — у этого NPC есть задание для вас, «?» — задание можно сдать, «…» — можно поговорить (появляется, когда вы рядом, и пропадает после первого разговора).</li>
+    <li>Текст печатается — щелчок или <kbd>Пробел</kbd> показывают его целиком.</li>
+    <li>Ответы — мышью или клавишами <kbd>1</kbd>–<kbd>9</kbd>; если ответ один — <kbd>Enter</kbd>. Колесо мыши листает историю.</li>
+    <li>Закрыть разговор клавишей <kbd>Esc</kbd> или крестиком можно только в творческом режиме — в обычной игре разговор заканчивается ответами. Если выбрать нечего (все ответы заперты), появится «Закончить разговор».</li>
+  </ul>
+  <h3>Маршрут патруля по шагам</h3>
+  <ol class="steps">
+    <li>В Studio: «Персонаж» → «Движение» → «Ходит по маршруту». Экспорт, <code>/npcstudio reload</code>.</li>
+    <li>Встаньте в первую точку и введите <code>/npcstudio route add Имя</code>. Повторите для остальных точек.</li>
+    <li>Проверьте: <code>/npcstudio route show Имя</code>. Ошиблись — <code>route clear</code> и заново.</li>
+  </ol>
+</section>
+
+<!-- =================================================== 13 -->
+<section class="chapter" id="s13">
+  <h2><span class="n">13</span>Краткие гайды — готовые рецепты</h2>
+
+  <div class="recipe" id="r1"><h3>1. Квест «принеси предметы» <small>~10 минут</small></h3>
+    <ol>
+      <li>«Квесты» → «Добавить задание»: тип «Собрать предметы», <code>minecraft:apple</code>, 10. Награда — 3 изумруда.</li>
+      <li>В диалоге: реплика с просьбой → ответ «Берусь» → действие «Выдать задание».</li>
+      <li>Сделайте <b>началом</b> цепочку условий:</li>
+    </ol>
+    <div class="tree">
+      <div class="graph"><div class="b cond">Цель выполнена?</div><i class="y">да →</i><div class="b npc">«Спасибо!»</div><i>→</i><div class="b pl">«Держи»</div><i>→</i><div class="b act">Завершить задание</div></div>
+      <div class="graph"><i class="no">нет →</i><div class="b cond">Задание активно?</div><i class="y">да →</i><div class="b npc">«Как успехи?»</div></div>
+      <div class="graph"><i style="padding-left:52px"></i><i class="no">нет →</i><div class="b npc">Приветствие с просьбой</div></div>
+    </div>
+  </div>
+
+  <div class="recipe" id="r2"><h3>2. Новая ветка после квеста <small>~3 минуты</small></h3>
+    <p>Добавьте в начало условие «Задание выполнено»: <span class="y" style="color:var(--green)">да</span> → «Спасибо ещё раз!», <span style="color:var(--red)">нет</span> → прежнее начало. Кнопка «Сделать началом диалога» у условия.</p>
+  </div>
+
+  <div class="recipe" id="r3"><h3>3. NPC помнит, что вы сказали другому <small>~5 минут</small></h3>
+    <ol>
+      <li>У первого NPC после ответа игрока поставьте действие «Поставить отметку», например <code>обещал_вере</code>.</li>
+      <li>У второго NPC в начале диалога — условие «Есть отметка» <code>обещал_вере</code> с двумя разными репликами.</li>
+      <li>Проверка: «Проверить диалог» → отметьте галочку отметки справа.</li>
+    </ol>
+  </div>
+
+  <div class="recipe" id="r4"><h3>4. Торговец <small>~3 минуты</small></h3>
+    <ol>
+      <li>«Персонаж» → «Торговля» → «Добавить товар»: 1 изумруд → 6 яблок, запас 16, пополнение 20 минут.</li>
+      <li>В диалоге: ответ «Покажи товары» → действие «Открыть торговлю».</li>
+      <li>Если персонаж только торгует и не разговаривает: «Поведение» → событие «Игрок взаимодействует» → действие «Открыть торговлю». Тогда по нажатию сразу откроется лавка.</li>
+    </ol>
+  </div>
+
+  <div class="recipe" id="r5"><h3>5. Стражник с патрулём <small>~5 минут</small></h3>
+    <ol>
+      <li>«Снаряжение»: <code>minecraft:iron_sword</code>, <code>minecraft:shield</code>, железная броня.</li>
+      <li>«Движение» → «Ходит по маршруту». «Звуки» → при ударе <code>minecraft:entity.iron_golem.hurt</code>.</li>
+      <li>В игре: <code>/npcstudio spawn Борис</code>, затем в 3–4 точках <code>/npcstudio route add Борис</code>.</li>
+    </ol>
+  </div>
+
+  <div class="recipe" id="r6"><h3>6. Питомец-моб, который мурлычет <small>~5 минут</small></h3>
+    <ol>
+      <li>«Внешность» → модель «Кошка». «Движение» → «Бродит», радиус 5. Фоновый звук <code>minecraft:entity.cat.ambient</code>.</li>
+      <li>«Поведение»:</li>
+    </ol>
+    <div class="tree"><div class="graph"><div class="b ev">Игрок взаимодействует</div><i>→</i><div class="b cond">Случайно 70%</div><i class="y">да →</i><div class="b act">«Мр-р-р…»</div><i>→</i><div class="b act">Частицы heart</div></div><div class="graph"><i class="no">нет →</i><div class="b act">«Ш-ш-ш!»</div></div></div>
+  </div>
+
+  <div class="recipe" id="r7"><h3>7. Задание «Дойди до места» <small>~3 минуты</small></h3>
+    <ol>
+      <li>В игре встаньте на место и выполните <code>/npcstudio pos</code> — скопируйте координаты.</li>
+      <li>В задании: тип «Дойти до места», впишите X, Y, Z и радиус (например, 6).</li>
+      <li>Сдача — как в рецепте 1, через «Цель задания выполнена».</li>
+    </ol>
+  </div>
+
+  <div class="recipe" id="r8"><h3>8. Обмен «3 железа → меч» через диалог <small>~5 минут</small></h3>
+    <div class="graph"><div class="b cond">Есть iron_ingot ×3?</div><i class="y">да →</i><div class="b npc">«Выкую меч»</div><i>→</i><div class="b pl">«Держи»</div><i>→</i><div class="b act">Забрать ×3</div><i>→</i><div class="b act">Звук наковальни</div><i>→</i><div class="b act">Выдать iron_sword</div></div>
+  </div>
+
+  <div class="recipe" id="r9"><h3>9. Цепочка заданий <small>~2 минуты</small></h3>
+    <p>В задании выберите «Следующее задание» (или соедините задания стрелкой на вкладке «Квесты»). После сдачи первого второе выдаётся автоматически. Сдачу второго настройте у нужного NPC условием «Цель задания выполнена».</p>
+  </div>
+
+  <div class="recipe" id="r10"><h3>10. Разные реплики днём, ночью и в дождь <small>~3 минуты</small></h3>
+    <div class="tree"><div class="graph"><div class="b cond">Время суток: ночью?</div><i class="y">да →</i><div class="b npc">«Ночью опасно, {player}»</div></div><div class="graph"><i class="no">нет →</i><div class="b cond">Идёт дождь?</div><i class="y">да →</i><div class="b npc">«Опять льёт…»</div></div><div class="graph"><i style="padding-left:52px"></i><i class="no">нет →</i><div class="b npc">«Спокойный день»</div></div></div>
+  </div>
+  <div class="recipe" id="r12"><h3>12. Доверие NPC растёт от ваших поступков <small>~5 минут</small></h3>
+    <ol>
+      <li>После хороших ответов поставьте действие «Изменить переменную» → <code>доверие_веры</code> → прибавить 1.</li>
+      <li>В начале разговора — условие «Переменная» <code>доверие_веры</code> не меньше 2: тёплая ветка, иначе холодная.</li>
+      <li>В тексте можно напомнить: «Ты помог мне {var:доверие_веры} раз».</li>
+    </ol>
+  </div>
+  <div class="recipe" id="r13"><h3>13. Проверка «Убеждение» <small>~3 минуты</small></h3>
+    <ol>
+      <li>Ответ «Одолжи мне щит» → «Это проверка с шансом»: Убеждение, база 30 %, бонус от <code>доверие_веры</code> по 20 %.</li>
+      <li>Выход «успех» → реплика «Ладно, держи» → «Выдать предмет»; «провал» → «Ещё чего!».</li>
+      <li>Чтобы игрок не пытался бесконечно, отметьте «Только один раз».</li>
+    </ol>
+  </div>
+  <div class="recipe" id="r14"><h3>14. Общий кусок диалога для нескольких NPC <small>~5 минут</small></h3>
+    <ol>
+      <li>У одного персонажа соберите ветку «Слухи» (реплики и ответы).</li>
+      <li>У других добавьте ответ «Что слышно в деревне?» → блок «Переход» → персонаж и реплика «Слухи».</li>
+      <li>Правите ветку в одном месте — меняется у всех.</li>
+    </ol>
+  </div>
+  <div class="recipe" id="r15"><h3>15. Навыки в разговоре <small>~5 минут</small></h3>
+    <ol>
+      <li>Награда за задание: «Очки навыков» = 1.</li>
+      <li>Ответ «Именем старосты — открой склад» → «Показывать, только если: Навык не меньше» → Авторитет 3, «показывать запертым».</li>
+      <li>После реплики NPC добавьте реплику рассказчика с пассивной проверкой «Эмпатия 3»: «<i>Она боится не вас.</i>» — и переход дальше.</li>
+      <li>В игре нажмите K, вложите очки, поговорите ещё раз — ответ откроется, пассивная реплика появится.</li>
+    </ol>
+  </div>
+  <div class="recipe" id="r11"><h3>11. Ответ, который появляется после условия <small>~2 минуты</small></h3>
+    <ol>
+      <li>Добавьте ответ игрока к реплике как обычно, например «Я принёс амулет».</li>
+      <li>Выберите его → «Показывать ответ» → «Только если: есть отметка» → <code>нашёл_амулет</code> (или «задание выполнено», «есть предмет»…).</li>
+      <li>Проверка: «Проверить диалог» — ответа нет; поставьте галочку отметки справа → «Начать заново» — ответ появился.</li>
+    </ol>
+    <p class="small">Раньше для этого приходилось дублировать реплику и ставить перед ней условие. Так тоже можно, но с «Показывать ответ» проще: одна реплика, сколько угодно условных ответов.</p>
+  </div>
+</section>
+
+<!-- =================================================== 14 -->
+<section class="chapter" id="s14">
+  <h2><span class="n">14</span>Примеры в комплекте</h2>
+  <p>Лежат в <code>editor\examples</code> и <code>install</code>. Откройте <code>.npcproj</code> в Studio, чтобы посмотреть, как всё устроено.</p>
+  <h3>«Истории Тихой долины» — для первого знакомства</h3>
+  <p>Торговец <b>Элиас</b>: просит 10 яблок, принимает их и благодарит; торгует яблоками и золотыми яблоками, покупает пшеницу.</p>
+  <h3>«Тень над Ольховкой» — всё сразу</h3>
+  <table>
+    <tr><th>Персонаж</th><th>Что показывает</th></tr>
+    <tr><td>Мирон, староста</td><td class="wrap">квест «Ночные гости» (победить 3 зомби), реакции на то, что вы узнали от Веры; бродит по деревне</td></tr>
+    <tr><td>Вера, травница</td><td class="wrap">отметки: обещание, нарушение, грубость и извинение; квест «Очищение» (4 осколка аметиста); лавка трав</td></tr>
+    <tr><td>Борис, стражник</td><td class="wrap">броня и оружие, патруль, день/ночь/дождь, кузница «3 железа → меч», возрождение через 10 секунд</td></tr>
+    <tr><td>Пушок, кот</td><td class="wrap">модель моба, прогулки, фоновый звук, поведение со случайностью и частицами</td></tr>
+  </table>
+  <pre><span class="c"># быстро поставить всех</span>
+/npcstudio reload
+/npcstudio spawn Мирон
+/npcstudio spawn Вера
+/npcstudio spawn Борис
+/npcstudio spawn Пушок
+<span class="c"># для проверки заданий</span>
+/summon zombie
+/give @s minecraft:amethyst_shard 4
+/give @s minecraft:iron_ingot 3</pre>
+</section>
+
+<!-- =================================================== 15 -->
+<section class="chapter" id="s15">
+  <h2><span class="n">15</span>Частые вопросы и проблемы</h2>
+  <table>
+    <tr><th>Проблема</th><th>Решение</th></tr>
+    <tr><td class="wrap">«NPC не найден в загруженных пакетах»</td><td class="wrap">Пакет не в той папке. Наведите курсор на кнопку ⚙ в Studio — там видно, куда отправляются пакеты; сравните с папкой игры. <code>/npcstudio reload</code> покажет, какие пакеты загружены и что не так.</td></tr>
+    <tr><td class="wrap">Изменения из Studio не видны в игре</td><td class="wrap">Нажмите «В игру» ещё раз. Операторы увидят в чате «Пакеты обновлены». Если сообщения нет — проверьте папку (кнопка ⚙).</td></tr>
+    <tr><td class="wrap">Экспорт не работает</td><td class="wrap">В проекте ошибки. Откройте список проверки (внизу слева) и щёлкайте по пунктам.</td></tr>
+    <tr><td class="wrap">При нажатии не открывается диалог</td><td class="wrap">В «Поведении» есть событие «Игрок взаимодействует» без действия «Открыть диалог». Добавьте его.</td></tr>
+    <tr><td class="wrap">Задание не сдаётся</td><td class="wrap">Цель не выполнена — игрок увидит в чате, сколько осталось. Для «Собрать» предметы должны быть в инвентаре.</td></tr>
+    <tr><td class="wrap">NPC не ходит по маршруту</td><td class="wrap">Режим в Studio не «Ходит по маршруту», нет точек (<code>route show</code>), скорость 0 или с ним сейчас разговаривают.</td></tr>
+    <tr><td class="wrap">NPC пропал после смерти</td><td class="wrap">Включено ли «Возрождаться»? После <code>/kill</code> и <code>remove</code> NPC не возвращается — поставьте заново.</td></tr>
+    <tr><td class="wrap">Как убрать NPC</td><td class="wrap"><code>/npcstudio remove</code> рядом с ним.</td></tr>
+    <tr><td class="wrap">Начать историю заново</td><td class="wrap"><code>/npcstudio resetquests @s</code> — сбрасывает задания и отметки (выданные награды остаются у игрока).</td></tr>
+    <tr><td class="wrap">Сломались другие версии Minecraft</td><td class="wrap">Моды попали в общую папку <code>mods</code>. Используйте отдельную папку игры (глава 3).</td></tr>
+    <tr><td class="wrap">Скин не тот, NPC выглядит как Стив</td><td class="wrap">Неверный id скина — мод подставляет Стива. Проверьте написание: <code>minecraft:player/alex</code>.</td></tr>
+  </table>
+</section>
+
+<!-- =================================================== 16 -->
+<section class="chapter" id="s16">
+  <h2><span class="n">16</span>Ограничения версии 0.1</h2>
+  <div class="two">
+    <div>
+      <h4>Пока нет</h4>
+      <ul>
+        <li>собственных скинов внутри пакета (только встроенные и из ресурс-паков);</li>
+        <li>боя — NPC не атакует;</li>
+        <li>ролей охранника и спутника, фракций;</li>
+        <li>дропа, спавнеров, журнала заданий в окне;</li>
+        <li>проигрывания поведения в предпросмотре.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Особенности</h4>
+      <ul>
+        <li>одна цель на задание;</li>
+        <li>«Дойти до места» — только в обычном мире;</li>
+        <li>отложенные шаги поведения сбрасываются при выгрузке NPC;</li>
+        <li>максимум здоровья в Minecraft — 1024.</li>
+      </ul>
+    </div>
+  </div>
+  <p>Пакеты не читаются модом CustomNPCs — нужен мод NPC Studio.</p>
+</section>
+
+<!-- =================================================== 17 -->
+<section class="chapter" id="s17">
+  <h2><span class="n">17</span>Приложение: где что лежит</h2>
+  <table>
+    <tr><th>Что</th><th>Где</th></tr>
+    <tr><td>Studio (запуск)</td><td class="wrap"><code>editor\release\NPC-Studio-win32-x64\NPC-Studio.exe</code> · ярлык на рабочем столе</td></tr>
+    <tr><td>Готовый набор для игры</td><td class="wrap"><code>install\mods</code> и <code>install\config\npcstudio</code></td></tr>
+    <tr><td>Мод</td><td class="wrap"><code>mod\build\libs\npcstudio-&lt;версия&gt;.jar</code></td></tr>
+    <tr><td>Тестовый Minecraft</td><td class="wrap"><code>mod\build.cmd runClient</code>, пакеты в <code>mod\run\config\npcstudio</code></td></tr>
+    <tr><td>Примеры</td><td class="wrap"><code>editor\examples</code>, <code>install\olkhovka.npcproj</code></td></tr>
+    <tr><td>Пакеты в игре</td><td class="wrap"><code>&lt;папка игры&gt;\config\npcstudio</code></td></tr>
+    <tr><td>Прогресс игроков</td><td class="wrap">в сохранении мира: <code>data\npcstudio_quests.dat</code>, <code>data\npcstudio_respawn.dat</code></td></tr>
+    <tr><td>Документация разработчика</td><td class="wrap"><code>mod\README.md</code>, <code>editor\README.md</code></td></tr>
+  </table>
+  <h3>Полезные id</h3>
+  <table>
+    <tr><th>Категория</th><th>Примеры</th></tr>
+    <tr><td>Скины</td><td class="wrap"><code>minecraft:player/steve</code> · <code>alex</code> · <code>ari</code> · <code>efe</code> · <code>kai</code> · <code>makena</code> · <code>noor</code> · <code>sunny</code> · <code>zuri</code></td></tr>
+    <tr><td>Предметы</td><td class="wrap"><code>minecraft:emerald</code> · <code>apple</code> · <code>bread</code> · <code>iron_ingot</code> · <code>iron_sword</code> · <code>shield</code> · <code>amethyst_shard</code></td></tr>
+    <tr><td>Существа</td><td class="wrap"><code>minecraft:zombie</code> · <code>skeleton</code> · <code>spider</code> · <code>creeper</code> · <code>witch</code> · <code>pillager</code></td></tr>
+    <tr><td>Звуки</td><td class="wrap"><code>minecraft:entity.villager.ambient</code> · <code>block.anvil.use</code> · <code>entity.cat.ambient</code> · <code>entity.player.levelup</code></td></tr>
+    <tr><td>Частицы</td><td class="wrap"><code>minecraft:heart</code> · <code>note</code> · <code>happy_villager</code> · <code>crit</code> · <code>flame</code> · <code>enchant</code></td></tr>
+  </table>
+  <p class="center small" style="margin-top:40px">NPC Studio 0.1 · руководство пользователя</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "image": "skills-atlas.png",
+  "width": 1536,
+  "height": 1024,
+  "frames": {
+    "logic": {
+      "x": 23,
+      "y": 18,
+      "width": 284,
+      "height": 494
+    },
+    "encyclopedia": {
+      "x": 307,
+      "y": 18,
+      "width": 305,
+      "height": 467
+    },
+    "perception": {
+      "x": 623,
+      "y": 17,
+      "width": 291,
+      "height": 469
+    },
+    "persuasion": {
+      "x": 924,
+      "y": 19,
+      "width": 305,
+      "height": 467
+    },
+    "authority": {
+      "x": 1229,
+      "y": 19,
+      "width": 285,
+      "height": 468
+    },
+    "deception": {
+      "x": 23,
+      "y": 512,
+      "width": 284,
+      "height": 497
+    },
+    "empathy": {
+      "x": 307,
+      "y": 512,
+      "width": 307,
+      "height": 496
+    },
+    "intuition": {
+      "x": 624,
+      "y": 513,
+      "width": 291,
+      "height": 496
+    },
+    "occultism": {
+      "x": 925,
+      "y": 512,
+      "width": 304,
+      "height": 496
+    },
+    "luck": {
+      "x": 1229,
+      "y": 513,
+      "width": 285,
+      "height": 496
+    }
+  }
+}

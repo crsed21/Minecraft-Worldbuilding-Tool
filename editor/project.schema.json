@@ -1,0 +1,1052 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "npc-studio"
+    },
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "npcs": {
+      "minItems": 1,
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "appearance": {
+            "type": "object",
+            "properties": {
+              "skin": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "model": {
+                "default": "player",
+                "type": "string",
+                "maxLength": 100
+              },
+              "slim": {
+                "default": false,
+                "type": "boolean"
+              },
+              "invisible": {
+                "default": false,
+                "type": "boolean"
+              },
+              "hideName": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "skin",
+              "accent",
+              "model",
+              "slim",
+              "invisible",
+              "hideName"
+            ],
+            "additionalProperties": false
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "health": {
+                "type": "number"
+              },
+              "speed": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "health",
+              "speed"
+            ],
+            "additionalProperties": false
+          },
+          "equipment": {
+            "default": {
+              "mainHand": "",
+              "offHand": "",
+              "head": "",
+              "chest": "",
+              "legs": "",
+              "feet": ""
+            },
+            "type": "object",
+            "properties": {
+              "mainHand": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              },
+              "offHand": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              },
+              "head": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              },
+              "chest": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              },
+              "legs": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              },
+              "feet": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "mainHand",
+              "offHand",
+              "head",
+              "chest",
+              "legs",
+              "feet"
+            ],
+            "additionalProperties": false
+          },
+          "life": {
+            "default": {
+              "invulnerable": true,
+              "respawn": true,
+              "respawnDelay": 30
+            },
+            "type": "object",
+            "properties": {
+              "invulnerable": {
+                "default": true,
+                "type": "boolean"
+              },
+              "respawn": {
+                "default": true,
+                "type": "boolean"
+              },
+              "respawnDelay": {
+                "default": 30,
+                "type": "number"
+              }
+            },
+            "required": [
+              "invulnerable",
+              "respawn",
+              "respawnDelay"
+            ],
+            "additionalProperties": false
+          },
+          "movement": {
+            "default": {
+              "mode": "stand",
+              "radius": 8,
+              "frozen": false,
+              "collision": "pushable"
+            },
+            "type": "object",
+            "properties": {
+              "mode": {
+                "default": "stand",
+                "type": "string",
+                "enum": [
+                  "stand",
+                  "wander",
+                  "patrol"
+                ]
+              },
+              "radius": {
+                "default": 8,
+                "type": "number"
+              },
+              "frozen": {
+                "default": false,
+                "type": "boolean"
+              },
+              "collision": {
+                "default": "pushable",
+                "type": "string",
+                "enum": [
+                  "pushable",
+                  "solid",
+                  "ghost"
+                ]
+              }
+            },
+            "required": [
+              "mode",
+              "radius",
+              "frozen",
+              "collision"
+            ],
+            "additionalProperties": false
+          },
+          "sounds": {
+            "default": {
+              "ambient": "",
+              "interval": 20,
+              "hurt": "",
+              "death": "",
+              "talk": "",
+              "voice": ""
+            },
+            "type": "object",
+            "properties": {
+              "ambient": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              },
+              "interval": {
+                "default": 20,
+                "type": "number"
+              },
+              "hurt": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              },
+              "death": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              },
+              "talk": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              },
+              "voice": {
+                "default": "",
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "ambient",
+              "interval",
+              "hurt",
+              "death",
+              "talk",
+              "voice"
+            ],
+            "additionalProperties": false
+          },
+          "trade": {
+            "default": {
+              "restockMinutes": 20,
+              "offers": []
+            },
+            "type": "object",
+            "properties": {
+              "restockMinutes": {
+                "default": 20,
+                "type": "number"
+              },
+              "offers": {
+                "default": [],
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "buy": {
+                      "type": "object",
+                      "properties": {
+                        "item": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "count": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "item",
+                        "count"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "buy2": {
+                      "type": "object",
+                      "properties": {
+                        "item": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "count": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "item",
+                        "count"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sell": {
+                      "type": "object",
+                      "properties": {
+                        "item": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "count": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "item",
+                        "count"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "stock": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "buy",
+                    "buy2",
+                    "sell",
+                    "stock"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "restockMinutes",
+              "offers"
+            ],
+            "additionalProperties": false
+          },
+          "dialogue": {
+            "type": "object",
+            "properties": {
+              "startNodeId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "nodes": {
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "kind": {
+                      "type": "string",
+                      "maxLength": 60
+                    },
+                    "position": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 50000
+                        },
+                        "params": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "maxLength": 100
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 50000
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "boolean"
+                              }
+                            ]
+                          }
+                        },
+                        "variants": {
+                          "maxItems": 20,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 50000
+                          }
+                        },
+                        "extra": {
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string",
+                              "maxLength": 100
+                            },
+                            "additionalProperties": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "maxLength": 50000
+                                },
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "boolean"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "text",
+                        "params"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "position",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "edges": {
+                "maxItems": 2000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "port": {
+                      "type": "string",
+                      "enum": [
+                        "next",
+                        "yes",
+                        "no"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "source",
+                    "target",
+                    "port"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "resume": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "startNodeId",
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          },
+          "behavior": {
+            "type": "object",
+            "properties": {
+              "startNodeId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "nodes": {
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "kind": {
+                      "type": "string",
+                      "maxLength": 60
+                    },
+                    "position": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 50000
+                        },
+                        "params": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "maxLength": 100
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 50000
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "boolean"
+                              }
+                            ]
+                          }
+                        },
+                        "variants": {
+                          "maxItems": 20,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 50000
+                          }
+                        },
+                        "extra": {
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string",
+                              "maxLength": 100
+                            },
+                            "additionalProperties": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "maxLength": 50000
+                                },
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "boolean"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "text",
+                        "params"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "position",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "edges": {
+                "maxItems": 2000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "port": {
+                      "type": "string",
+                      "enum": [
+                        "next",
+                        "yes",
+                        "no"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "source",
+                    "target",
+                    "port"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "resume": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "startNodeId",
+              "nodes",
+              "edges"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role",
+          "appearance",
+          "stats",
+          "equipment",
+          "life",
+          "movement",
+          "sounds",
+          "trade",
+          "dialogue",
+          "behavior"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "quests": {
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "type": {
+            "default": "side",
+            "type": "string",
+            "enum": [
+              "main",
+              "side"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 50000
+          },
+          "npcId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "objective": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "collect",
+                  "talk",
+                  "kill",
+                  "visit"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "count": {
+                "type": "number"
+              },
+              "area": {
+                "default": {
+                  "x": 0,
+                  "y": 64,
+                  "z": 0,
+                  "radius": 5
+                },
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  },
+                  "radius": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z",
+                  "radius"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "kind",
+              "target",
+              "count",
+              "area"
+            ],
+            "additionalProperties": false
+          },
+          "reward": {
+            "type": "object",
+            "properties": {
+              "item": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "count": {
+                "type": "number"
+              },
+              "xp": {
+                "type": "number"
+              },
+              "skillPoints": {
+                "default": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "item",
+              "count",
+              "xp",
+              "skillPoints"
+            ],
+            "additionalProperties": false
+          },
+          "nextQuestId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "description",
+          "npcId",
+          "objective",
+          "reward",
+          "nextQuestId",
+          "position"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "skills": {
+      "default": {
+        "startPoints": 3,
+        "list": [
+          {
+            "id": "logic",
+            "name": "Логика",
+            "group": "Разум",
+            "description": "Анализ фактов и поиск противоречий.",
+            "start": 1,
+            "max": 10
+          },
+          {
+            "id": "encyclopedia",
+            "name": "Энциклопедия",
+            "group": "Разум",
+            "description": "Знания об истории, мире и событиях.",
+            "start": 1,
+            "max": 10
+          },
+          {
+            "id": "perception",
+            "name": "Внимательность",
+            "group": "Чутьё",
+            "description": "Обнаружение скрытых деталей и улик.",
+            "start": 1,
+            "max": 10
+          },
+          {
+            "id": "persuasion",
+            "name": "Убеждение",
+            "group": "Общение",
+            "description": "Влияние на решения собеседников.",
+            "start": 1,
+            "max": 10
+          },
+          {
+            "id": "authority",
+            "name": "Авторитет",
+            "group": "Общение",
+            "description": "Давление, угрозы и запугивание.",
+            "start": 1,
+            "max": 10
+          },
+          {
+            "id": "deception",
+            "name": "Обман",
+            "group": "Общение",
+            "description": "Ложь, блеф и манипуляции.",
+            "start": 1,
+            "max": 10
+          },
+          {
+            "id": "empathy",
+            "name": "Эмпатия",
+            "group": "Чутьё",
+            "description": "Понимание чувств и мотивов людей.",
+            "start": 1,
+            "max": 10
+          },
+          {
+            "id": "intuition",
+            "name": "Интуиция",
+            "group": "Чутьё",
+            "description": "Предчувствия и неочевидные догадки.",
+            "start": 1,
+            "max": 10
+          },
+          {
+            "id": "occultism",
+            "name": "Оккультизм",
+            "group": "Разум",
+            "description": "Знания о магии, культах и сверхъестественном.",
+            "start": 1,
+            "max": 10
+          },
+          {
+            "id": "luck",
+            "name": "Удача",
+            "group": "Удача",
+            "description": "Неожиданные возможности и благоприятные исходы проверок.",
+            "start": 1,
+            "max": 10
+          }
+        ]
+      },
+      "type": "object",
+      "properties": {
+        "startPoints": {
+          "type": "number"
+        },
+        "list": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "group": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "start": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "group",
+              "description",
+              "start",
+              "max"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "startPoints",
+        "list"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "name",
+    "npcs",
+    "quests",
+    "skills"
+  ],
+  "additionalProperties": false
+}

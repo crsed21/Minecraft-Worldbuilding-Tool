@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "npcstudio",
+  "version": "${version}",
+  "name": "NPC Studio",
+  "description": "NPC с диалогами, заданиями и поведением из пакетов редактора NPC Studio.",
+  "authors": ["NPC Studio"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.npcstudio.NpcStudioMod"],
+    "client": ["dev.npcstudio.client.NpcStudioClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "fabric-api": "*",
+    "minecraft": "~1.20.1",
+    "java": ">=17"
+  }
+}

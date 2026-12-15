@@ -1,0 +1,38 @@
+plugins {
+    id 'fabric-loom' version '1.6.12'
+}
+version = '0.1.0'
+group = 'dev.npcvisual'
+base { archivesName = 'npc-visual-editor' }
+repositories { mavenCentral() }
+configurations { mappingSource }
+dependencies { mappingSource 'net.fabricmc:yarn:1.20.1+build.10:v2' }
+// CustomNPCs declares close() alongside Minecraft's method_25419().
+// Keep these distinct in the development namespace; production names are unchanged.
+def fixedMappings = file('.gradle/npcvisual-mappings.jar')
+fixedMappings.parentFile.mkdirs()
+new java.util.zip.ZipFile(configurations.mappingSource.singleFile).withCloseable { input ->
+    new java.util.zip.ZipOutputStream(new FileOutputStream(fixedMappings)).withCloseable { output ->
+        input.entries().each { entry ->
+            if (entry.name.contains('unpick')) return
+            output.putNextEntry(new java.util.zip.ZipEntry(entry.name))
+            byte[] bytes = input.getInputStream(entry).bytes
+            if (entry.name.endsWith('.tiny')) {
+                bytes = new String(bytes, 'UTF-8').replace('\tmethod_25419\tclose', '\tmethod_25419\tonClose').getBytes('UTF-8')
+            }
+            output.write(bytes); output.closeEntry()
+        }
+    }
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings files(fixedMappings)
+    modImplementation 'net.fabricmc:fabric-loader:0.15.6'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
+    modImplementation files('libs/CustomNPCs-Unofficial-Fabric-1.20.1.20251214.jar')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+test { useJUnitPlatform() }
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }

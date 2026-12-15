@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.npcvisual.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["DialogMenuMixin", "ScriptMenuMixin", "QuestMenuMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "npcvisual",
+  "version": "${version}",
+  "name": "NPC Visual Editor",
+  "description": "Visual dialogue and behavior authoring for CustomNPCs Fabric 1.20.1.",
+  "environment": "client",
+  "mixins": ["npcvisual.mixins.json"],
+  "depends": {"fabricloader": ">=0.15.6", "minecraft": "1.20.1", "java": ">=17", "customnpcs": "1.0.0"}
+}

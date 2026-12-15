@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import {upgradeJournal} from './polygon-027.mjs';
+import {upgradePolygon} from './polygon-026.mjs';
+import {parseProject,encodePack,validateProject} from '../shared/project.mjs';
+const p=upgradePolygon(parseProject(await fs.readFile('examples/polygon.npcproj','utf8')));
+const errors=validateProject(p).filter(i=>i.severity==='error');if(errors.length)throw Error(JSON.stringify(errors));
+upgradeJournal(p);
+const json=JSON.stringify(p,null,2),pack=await encodePack(p);
+for(const f of ['examples/polygon.npcproj','../npc-projects/polygon.npcproj'])await fs.writeFile(f,json);
+for(const f of ['examples/polygon.npcpack','../install/config/npcstudio/polygon.npcpack'])await fs.writeFile(f,pack);
+console.log(`Polygon updated: ${p.npcs.length} NPC, ${p.quests.length} quests; existing IDs preserved`);

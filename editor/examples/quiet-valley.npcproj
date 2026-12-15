@@ -1,0 +1,603 @@
+{
+  "format": "npc-studio",
+  "version": 1,
+  "id": "project_9726ee5f-1af1-4132-bcf7-58499cc2015c",
+  "name": "Истории Тихой долины",
+  "npcs": [
+    {
+      "id": "npc_cf7a804a-60e4-4bb9-ba54-7d45b64fe839",
+      "name": "Элиас",
+      "role": "Торговец • Тихая долина",
+      "appearance": {
+        "skin": "minecraft:player/steve",
+        "accent": "#d6aa69",
+        "model": "player",
+        "slim": false
+      },
+      "stats": {
+        "health": 20,
+        "speed": 0.25
+      },
+      "equipment": {
+        "mainHand": "",
+        "offHand": "",
+        "head": "",
+        "chest": "",
+        "legs": "",
+        "feet": ""
+      },
+      "life": {
+        "invulnerable": true,
+        "respawn": true,
+        "respawnDelay": 30
+      },
+      "movement": {
+        "mode": "stand",
+        "radius": 8
+      },
+      "sounds": {
+        "ambient": "",
+        "interval": 20,
+        "hurt": "",
+        "death": "",
+        "talk": "",
+        "voice": ""
+      },
+      "trade": {
+        "restockMinutes": 20,
+        "offers": [
+          {
+            "id": "offer_8de58848-6c49-4bf3-8b2a-bf4063cca5f5",
+            "buy": {
+              "item": "minecraft:emerald",
+              "count": 1
+            },
+            "buy2": {
+              "item": "",
+              "count": 1
+            },
+            "sell": {
+              "item": "minecraft:apple",
+              "count": 6
+            },
+            "stock": 16
+          },
+          {
+            "id": "offer_cbbb2a00-520e-464c-a3f8-74643d7fd2cd",
+            "buy": {
+              "item": "minecraft:emerald",
+              "count": 3
+            },
+            "buy2": {
+              "item": "",
+              "count": 1
+            },
+            "sell": {
+              "item": "minecraft:golden_apple",
+              "count": 1
+            },
+            "stock": 3
+          },
+          {
+            "id": "offer_5d576d08-a1ba-418a-a50a-30893e088f8e",
+            "buy": {
+              "item": "minecraft:wheat",
+              "count": 20
+            },
+            "buy2": {
+              "item": "",
+              "count": 1
+            },
+            "sell": {
+              "item": "minecraft:emerald",
+              "count": 1
+            },
+            "stock": 10
+          }
+        ]
+      },
+      "dialogue": {
+        "startNodeId": "node_6c2201f7-a887-43d5-a019-184c749b531c",
+        "nodes": [
+          {
+            "id": "node_6c2201f7-a887-43d5-a019-184c749b531c",
+            "kind": "condition",
+            "position": {
+              "x": -1090,
+              "y": 180
+            },
+            "data": {
+              "title": "Яблоки собраны?",
+              "text": "",
+              "params": {
+                "test": "questReady",
+                "questId": "quest_0b23fd54-58a4-4fbf-9c6a-4e52e6bba25c"
+              }
+            }
+          },
+          {
+            "id": "node_319e5cee-fc75-47f9-a736-6492797706ad",
+            "kind": "condition",
+            "position": {
+              "x": -740,
+              "y": 300
+            },
+            "data": {
+              "title": "Задание взято?",
+              "text": "",
+              "params": {
+                "test": "questActive",
+                "questId": "quest_0b23fd54-58a4-4fbf-9c6a-4e52e6bba25c"
+              }
+            }
+          },
+          {
+            "id": "node_c665dab0-1b7a-4ca7-b1ff-a9171a9e6ac5",
+            "kind": "condition",
+            "position": {
+              "x": -390,
+              "y": 420
+            },
+            "data": {
+              "title": "Задание сдано?",
+              "text": "",
+              "params": {
+                "test": "questFinished",
+                "questId": "quest_0b23fd54-58a4-4fbf-9c6a-4e52e6bba25c"
+              }
+            }
+          },
+          {
+            "id": "node_f01fb564-2cbc-402a-ad92-08c74ef63dff",
+            "kind": "npc",
+            "position": {
+              "x": -740,
+              "y": -120
+            },
+            "data": {
+              "title": "Сдача задания",
+              "text": "Вот это яблоки! Ярмарка спасена. Держи обещанные изумруды.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_5bf51a36-82e1-4311-8a36-0ccdabb87963",
+            "kind": "player",
+            "position": {
+              "x": -390,
+              "y": -120
+            },
+            "data": {
+              "title": "Ответ игрока",
+              "text": "Пожалуйста, вот они.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_867a9172-b54f-4719-85aa-6ac8fcefbc36",
+            "kind": "action",
+            "position": {
+              "x": -40,
+              "y": -120
+            },
+            "data": {
+              "title": "Завершить задание",
+              "text": "",
+              "params": {
+                "action": "finishQuest",
+                "questId": "quest_0b23fd54-58a4-4fbf-9c6a-4e52e6bba25c"
+              }
+            }
+          },
+          {
+            "id": "node_f67506da-ee2f-405e-b232-66b26486060e",
+            "kind": "npc",
+            "position": {
+              "x": -390,
+              "y": 150
+            },
+            "data": {
+              "title": "Как успехи?",
+              "text": "Как успехи с яблоками? Мне нужно десять штук.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_30c9ec89-b47c-481e-827a-314b365c563d",
+            "kind": "npc",
+            "position": {
+              "x": -40,
+              "y": 560
+            },
+            "data": {
+              "title": "Благодарность",
+              "text": "Спасибо ещё раз! Ярмарка удалась на славу.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_15774786-3134-49a8-9d49-ec03faf0236c",
+            "kind": "npc",
+            "position": {
+              "x": 40,
+              "y": 180
+            },
+            "data": {
+              "title": "Знакомство",
+              "text": "Добро пожаловать в Тихую долину! Ищешь работу или просто заглянул поболтать?",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_ba1f8a93-84e2-4051-b3ea-2a3ce8d938d3",
+            "kind": "player",
+            "position": {
+              "x": 385,
+              "y": 70
+            },
+            "data": {
+              "title": "Ответ игрока",
+              "text": "Есть для меня работа?",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_9649c895-01a0-43f9-ad4c-8ae96ef6edbb",
+            "kind": "player",
+            "position": {
+              "x": 385,
+              "y": 315
+            },
+            "data": {
+              "title": "Ответ игрока",
+              "text": "Я просто осматриваюсь.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_7df29009-573a-42b5-bc05-b6351613f069",
+            "kind": "npc",
+            "position": {
+              "x": 730,
+              "y": 45
+            },
+            "data": {
+              "title": "Небольшая просьба",
+              "text": "Для ярмарки мне нужны десять яблок. Поможешь? За это получишь три изумруда.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_d5856cfc-5a0a-4a98-af7d-5e52758fc318",
+            "kind": "player",
+            "position": {
+              "x": 1075,
+              "y": 45
+            },
+            "data": {
+              "title": "Ответ игрока",
+              "text": "Договорились!",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_7bc56298-f4ae-4c20-9732-8178bc3310f5",
+            "kind": "action",
+            "position": {
+              "x": 1420,
+              "y": 45
+            },
+            "data": {
+              "title": "Выдать задание",
+              "text": "",
+              "params": {
+                "action": "startQuest",
+                "questId": "quest_0b23fd54-58a4-4fbf-9c6a-4e52e6bba25c"
+              }
+            }
+          },
+          {
+            "id": "node_fd4cd81a-cd9a-46be-be96-c38f4528de5e",
+            "kind": "npc",
+            "position": {
+              "x": 730,
+              "y": 315
+            },
+            "data": {
+              "title": "До встречи",
+              "text": "Тогда располагайся. В нашей деревне всегда рады гостям.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_15436f5f-98ba-4be4-ab0a-a2286990dfd2",
+            "kind": "end",
+            "position": {
+              "x": 1765,
+              "y": 170
+            },
+            "data": {
+              "title": "Конец диалога",
+              "text": "",
+              "params": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge_39ef7472-5c6d-4a72-b294-951dd00b8db2",
+            "source": "node_6c2201f7-a887-43d5-a019-184c749b531c",
+            "target": "node_f01fb564-2cbc-402a-ad92-08c74ef63dff",
+            "port": "yes"
+          },
+          {
+            "id": "edge_3a45946c-73ef-4c60-babd-a1f376baf74f",
+            "source": "node_6c2201f7-a887-43d5-a019-184c749b531c",
+            "target": "node_319e5cee-fc75-47f9-a736-6492797706ad",
+            "port": "no"
+          },
+          {
+            "id": "edge_fc478418-c7e7-45c1-a40e-bfa01f27765b",
+            "source": "node_319e5cee-fc75-47f9-a736-6492797706ad",
+            "target": "node_f67506da-ee2f-405e-b232-66b26486060e",
+            "port": "yes"
+          },
+          {
+            "id": "edge_d5f28fc2-1585-4a18-b6a4-70a630b5bf09",
+            "source": "node_319e5cee-fc75-47f9-a736-6492797706ad",
+            "target": "node_c665dab0-1b7a-4ca7-b1ff-a9171a9e6ac5",
+            "port": "no"
+          },
+          {
+            "id": "edge_d67b5e10-8fb3-47f9-b82b-5b09274be0c1",
+            "source": "node_c665dab0-1b7a-4ca7-b1ff-a9171a9e6ac5",
+            "target": "node_30c9ec89-b47c-481e-827a-314b365c563d",
+            "port": "yes"
+          },
+          {
+            "id": "edge_7daa6f78-4d3d-4046-a41e-a9fdba0519d6",
+            "source": "node_c665dab0-1b7a-4ca7-b1ff-a9171a9e6ac5",
+            "target": "node_15774786-3134-49a8-9d49-ec03faf0236c",
+            "port": "no"
+          },
+          {
+            "id": "edge_6c6d68db-3464-4a29-a0f7-51d25e11b213",
+            "source": "node_f01fb564-2cbc-402a-ad92-08c74ef63dff",
+            "target": "node_5bf51a36-82e1-4311-8a36-0ccdabb87963",
+            "port": "next"
+          },
+          {
+            "id": "edge_c2b1de19-04d7-494d-84b9-4b2ab944caad",
+            "source": "node_5bf51a36-82e1-4311-8a36-0ccdabb87963",
+            "target": "node_867a9172-b54f-4719-85aa-6ac8fcefbc36",
+            "port": "next"
+          },
+          {
+            "id": "edge_4c2e0cd6-0a1b-4feb-867e-5d8e9749ffd5",
+            "source": "node_867a9172-b54f-4719-85aa-6ac8fcefbc36",
+            "target": "node_15436f5f-98ba-4be4-ab0a-a2286990dfd2",
+            "port": "next"
+          },
+          {
+            "id": "edge_3a6f0f8b-ef2c-4636-a667-8549d086c0e8",
+            "source": "node_f67506da-ee2f-405e-b232-66b26486060e",
+            "target": "node_15436f5f-98ba-4be4-ab0a-a2286990dfd2",
+            "port": "next"
+          },
+          {
+            "id": "edge_0c71e194-3477-43d1-9893-ef720a34ae0b",
+            "source": "node_30c9ec89-b47c-481e-827a-314b365c563d",
+            "target": "node_15436f5f-98ba-4be4-ab0a-a2286990dfd2",
+            "port": "next"
+          },
+          {
+            "id": "edge_1aadd106-5a86-4abb-8669-3d515d5eb054",
+            "source": "node_15774786-3134-49a8-9d49-ec03faf0236c",
+            "target": "node_ba1f8a93-84e2-4051-b3ea-2a3ce8d938d3",
+            "port": "next"
+          },
+          {
+            "id": "edge_f8e1fe34-76b5-4927-a795-5ca11b0fd671",
+            "source": "node_15774786-3134-49a8-9d49-ec03faf0236c",
+            "target": "node_9649c895-01a0-43f9-ad4c-8ae96ef6edbb",
+            "port": "next"
+          },
+          {
+            "id": "edge_e98385aa-a986-41e2-b18d-8f407690a6dc",
+            "source": "node_ba1f8a93-84e2-4051-b3ea-2a3ce8d938d3",
+            "target": "node_7df29009-573a-42b5-bc05-b6351613f069",
+            "port": "next"
+          },
+          {
+            "id": "edge_50f2650f-5bc9-4d0a-9619-9968d9a153cb",
+            "source": "node_9649c895-01a0-43f9-ad4c-8ae96ef6edbb",
+            "target": "node_fd4cd81a-cd9a-46be-be96-c38f4528de5e",
+            "port": "next"
+          },
+          {
+            "id": "edge_e12bd80f-60a0-4cd6-af3f-bc6e955f1d7a",
+            "source": "node_7df29009-573a-42b5-bc05-b6351613f069",
+            "target": "node_d5856cfc-5a0a-4a98-af7d-5e52758fc318",
+            "port": "next"
+          },
+          {
+            "id": "edge_ad8066f2-a56a-4914-82b5-393be247919c",
+            "source": "node_d5856cfc-5a0a-4a98-af7d-5e52758fc318",
+            "target": "node_7bc56298-f4ae-4c20-9732-8178bc3310f5",
+            "port": "next"
+          },
+          {
+            "id": "edge_8181f379-99f9-4c58-b92e-4510a30121c6",
+            "source": "node_7bc56298-f4ae-4c20-9732-8178bc3310f5",
+            "target": "node_15436f5f-98ba-4be4-ab0a-a2286990dfd2",
+            "port": "next"
+          },
+          {
+            "id": "edge_5102f903-4335-4683-9f07-e65537798c71",
+            "source": "node_fd4cd81a-cd9a-46be-be96-c38f4528de5e",
+            "target": "node_15436f5f-98ba-4be4-ab0a-a2286990dfd2",
+            "port": "next"
+          }
+        ]
+      },
+      "behavior": {
+        "startNodeId": "node_f73483f0-64da-42db-ad7e-304d3f735a24",
+        "nodes": [
+          {
+            "id": "node_f73483f0-64da-42db-ad7e-304d3f735a24",
+            "kind": "event",
+            "position": {
+              "x": 70,
+              "y": 150
+            },
+            "data": {
+              "title": "Событие",
+              "text": "",
+              "params": {
+                "event": "interact"
+              }
+            }
+          },
+          {
+            "id": "node_7ba3d9b5-9b7b-472d-8fde-f172368e3dcd",
+            "kind": "action",
+            "position": {
+              "x": 420,
+              "y": 150
+            },
+            "data": {
+              "title": "Действие",
+              "text": "",
+              "params": {
+                "action": "openDialogue"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge_2c31d09a-1ba8-40c8-bede-8f092a4ca71f",
+            "source": "node_f73483f0-64da-42db-ad7e-304d3f735a24",
+            "target": "node_7ba3d9b5-9b7b-472d-8fde-f172368e3dcd",
+            "port": "next"
+          }
+        ]
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "quest_0b23fd54-58a4-4fbf-9c6a-4e52e6bba25c",
+      "title": "Яблоки для Элиаса",
+      "description": "Принеси торговцу 10 яблок для деревенской ярмарки.",
+      "npcId": "npc_cf7a804a-60e4-4bb9-ba54-7d45b64fe839",
+      "objective": {
+        "kind": "collect",
+        "target": "minecraft:apple",
+        "count": 10,
+        "area": {
+          "x": 0,
+          "y": 64,
+          "z": 0,
+          "radius": 5
+        }
+      },
+      "reward": {
+        "item": "minecraft:emerald",
+        "count": 3,
+        "xp": 25,
+        "skillPoints": 0
+      },
+      "nextQuestId": null,
+      "position": {
+        "x": 100,
+        "y": 100
+      }
+    }
+  ],
+  "skills": {
+    "startPoints": 3,
+    "list": [
+      {
+        "id": "logic",
+        "name": "Логика",
+        "group": "Разум",
+        "description": "Анализ фактов и поиск противоречий.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "encyclopedia",
+        "name": "Энциклопедия",
+        "group": "Разум",
+        "description": "Знания об истории, мире и событиях.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "perception",
+        "name": "Внимательность",
+        "group": "Чутьё",
+        "description": "Обнаружение скрытых деталей и улик.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "persuasion",
+        "name": "Убеждение",
+        "group": "Общение",
+        "description": "Влияние на решения собеседников.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "authority",
+        "name": "Авторитет",
+        "group": "Общение",
+        "description": "Давление, угрозы и запугивание.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "deception",
+        "name": "Обман",
+        "group": "Общение",
+        "description": "Ложь, блеф и манипуляции.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "empathy",
+        "name": "Эмпатия",
+        "group": "Чутьё",
+        "description": "Понимание чувств и мотивов людей.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "intuition",
+        "name": "Интуиция",
+        "group": "Чутьё",
+        "description": "Предчувствия и неочевидные догадки.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "occultism",
+        "name": "Оккультизм",
+        "group": "Разум",
+        "description": "Знания о магии, культах и сверхъестественном.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "luck",
+        "name": "Удача",
+        "group": "Удача",
+        "description": "Неожиданные возможности и благоприятные исходы проверок.",
+        "start": 1,
+        "max": 10
+      }
+    ]
+  }
+}

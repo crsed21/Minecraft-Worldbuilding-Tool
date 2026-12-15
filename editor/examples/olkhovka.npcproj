@@ -1,0 +1,3056 @@
+{
+  "format": "npc-studio",
+  "version": 1,
+  "id": "project_72b090ed-765c-4d50-9582-0af9ff6dc7bb",
+  "name": "Тень над Ольховкой",
+  "npcs": [
+    {
+      "id": "npc_f59f6295-37a0-423b-bef4-01a056cd13f7",
+      "name": "Мирон",
+      "role": "Староста Ольховки",
+      "appearance": {
+        "skin": "minecraft:player/steve",
+        "accent": "#d6aa69",
+        "model": "player",
+        "slim": false
+      },
+      "stats": {
+        "health": 30,
+        "speed": 0.25
+      },
+      "equipment": {
+        "mainHand": "",
+        "offHand": "",
+        "head": "",
+        "chest": "minecraft:leather_chestplate",
+        "legs": "",
+        "feet": ""
+      },
+      "life": {
+        "invulnerable": true,
+        "respawn": true,
+        "respawnDelay": 30
+      },
+      "movement": {
+        "mode": "wander",
+        "radius": 6
+      },
+      "sounds": {
+        "ambient": "",
+        "interval": 20,
+        "hurt": "",
+        "death": "",
+        "talk": "minecraft:entity.villager.ambient",
+        "voice": ""
+      },
+      "trade": {
+        "restockMinutes": 20,
+        "offers": []
+      },
+      "dialogue": {
+        "startNodeId": "node_9051d3ec-9416-4c18-b4bf-f3e452e777cc",
+        "nodes": [
+          {
+            "id": "node_9051d3ec-9416-4c18-b4bf-f3e452e777cc",
+            "kind": "condition",
+            "position": {
+              "x": 40,
+              "y": 40
+            },
+            "data": {
+              "title": "Мертвецы побеждены?",
+              "text": "",
+              "params": {
+                "test": "questReady",
+                "questId": "quest_f13f24e0-6911-4e6f-a03d-eab624a3b476"
+              }
+            }
+          },
+          {
+            "id": "node_fe3a258a-60da-42f0-b10f-e81e465fc296",
+            "kind": "condition",
+            "position": {
+              "x": 370,
+              "y": 40
+            },
+            "data": {
+              "title": "Задание взято?",
+              "text": "",
+              "params": {
+                "test": "questActive",
+                "questId": "quest_f13f24e0-6911-4e6f-a03d-eab624a3b476"
+              }
+            }
+          },
+          {
+            "id": "node_39733b3d-2269-445c-b647-05a2fe523a8a",
+            "kind": "condition",
+            "position": {
+              "x": 700,
+              "y": 40
+            },
+            "data": {
+              "title": "Задание сдано?",
+              "text": "",
+              "params": {
+                "test": "questFinished",
+                "questId": "quest_f13f24e0-6911-4e6f-a03d-eab624a3b476"
+              }
+            }
+          },
+          {
+            "id": "node_1999a7f9-7431-4cb8-8e08-427886bfe783",
+            "kind": "npc",
+            "position": {
+              "x": 370,
+              "y": 230
+            },
+            "data": {
+              "title": "Сдача задания",
+              "text": "Ты справился! Трое мертвецов больше не встанут. Держи награду.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_488e0566-7687-49be-b114-46b86756357f",
+            "kind": "player",
+            "position": {
+              "x": 700,
+              "y": 230
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Это было непросто.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_cf55a759-0c28-4389-af02-09380a5c9f2a",
+            "kind": "action",
+            "position": {
+              "x": 1030,
+              "y": 40
+            },
+            "data": {
+              "title": "Завершить задание",
+              "text": "",
+              "params": {
+                "action": "finishQuest",
+                "questId": "quest_f13f24e0-6911-4e6f-a03d-eab624a3b476"
+              }
+            }
+          },
+          {
+            "id": "node_b5566e6a-21de-462f-b69d-05b620f350b1",
+            "kind": "npc",
+            "position": {
+              "x": 1360,
+              "y": 40
+            },
+            "data": {
+              "title": "Тревога",
+              "text": "Но боюсь, они вернутся. Что-то тянет их к деревне... Травница Вера у леса понимает в таких делах.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_31fd6870-e90c-446d-be13-9547829e651f",
+            "kind": "npc",
+            "position": {
+              "x": 700,
+              "y": 420
+            },
+            "data": {
+              "title": "Как успехи?",
+              "text": "Мертвецы всё ещё бродят у мельницы. Победи хотя бы троих.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_f232bbc2-7c78-47c6-b2d3-9fc67d3937ca",
+            "kind": "npc",
+            "position": {
+              "x": 1030,
+              "y": 230
+            },
+            "data": {
+              "title": "Приветствие",
+              "text": "Путник! Хорошо, что ты здесь. По ночам из леса приходят мертвецы, люди боятся выходить из домов.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_bb89ac1c-cdae-40e7-9aff-49787aac454d",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 40
+            },
+            "data": {
+              "title": "Просьба",
+              "text": "Победи троих мертвецов у мельницы — и получишь награду.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_2531df6f-a2da-43c1-b175-8d133fee19f1",
+            "kind": "player",
+            "position": {
+              "x": 1360,
+              "y": 230
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Чем я могу помочь?",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_d564fa08-a94f-4893-8660-5723c8da8cec",
+            "kind": "player",
+            "position": {
+              "x": 2020,
+              "y": 40
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Берусь.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_ca7faa48-f32c-4f55-9759-50c291ed4064",
+            "kind": "action",
+            "position": {
+              "x": 2350,
+              "y": 40
+            },
+            "data": {
+              "title": "Выдать задание",
+              "text": "",
+              "params": {
+                "action": "startQuest",
+                "questId": "quest_f13f24e0-6911-4e6f-a03d-eab624a3b476"
+              }
+            }
+          },
+          {
+            "id": "node_43e48f72-7090-498f-821b-df249d7822cb",
+            "kind": "npc",
+            "position": {
+              "x": 2680,
+              "y": 40
+            },
+            "data": {
+              "title": "Напутствие",
+              "text": "Удачи. И будь осторожен после заката.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_3844f802-e5e2-45d8-ab21-7d5d13d3f865",
+            "kind": "player",
+            "position": {
+              "x": 2020,
+              "y": 230
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Не сейчас.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_de027678-8b83-40d5-b08e-1ad676c0b210",
+            "kind": "npc",
+            "position": {
+              "x": 2350,
+              "y": 230
+            },
+            "data": {
+              "title": "Прощание",
+              "text": "Возвращайся, если передумаешь.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_76bf14c9-2264-4d99-9124-47cc9bb56776",
+            "kind": "player",
+            "position": {
+              "x": 1360,
+              "y": 420
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Кто ещё живёт в деревне?",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_b230f351-b3a7-412f-a9e4-ec21b6b75368",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 230
+            },
+            "data": {
+              "title": "О Вере",
+              "text": "Травница Вера, у самого леса. Странная она... но травы знает.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_070a9e44-11f1-484b-9a39-99e497ecd235",
+            "kind": "player",
+            "position": {
+              "x": 1360,
+              "y": 610
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Мне пора.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_1705a7f0-3525-47d3-abed-fffd4e031577",
+            "kind": "condition",
+            "position": {
+              "x": 1030,
+              "y": 420
+            },
+            "data": {
+              "title": "Рассказал правду?",
+              "text": "",
+              "params": {
+                "test": "flagSet",
+                "flag": "рассказал_мирону"
+              }
+            }
+          },
+          {
+            "id": "node_61c5dcee-b95a-45a3-b7ba-72830c6d6f8d",
+            "kind": "condition",
+            "position": {
+              "x": 1360,
+              "y": 800
+            },
+            "data": {
+              "title": "Амулет очищен?",
+              "text": "",
+              "params": {
+                "test": "questFinished",
+                "questId": "quest_413cd909-5ed1-46c6-a1ad-d8749d4ebf9c"
+              }
+            }
+          },
+          {
+            "id": "node_39016517-5600-483c-b793-f5bfc16398a8",
+            "kind": "condition",
+            "position": {
+              "x": 1360,
+              "y": 990
+            },
+            "data": {
+              "title": "Был у Веры?",
+              "text": "",
+              "params": {
+                "test": "flagSet",
+                "flag": "узнал_тайну"
+              }
+            }
+          },
+          {
+            "id": "node_f48c7ad6-ee04-408c-b00c-c8329836b33a",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 420
+            },
+            "data": {
+              "title": "Покой",
+              "text": "Ян снова смеётся, а мертвецы ушли. Ольховка у тебя в долгу.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_040f73f1-3fb3-458e-96a6-df5098b36cd3",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 610
+            },
+            "data": {
+              "title": "Ожидание",
+              "text": "Вера взялась за амулет? Помоги ей, прошу.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_baa4984b-b5e6-4f4f-89d3-6e2ea783bb91",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 800
+            },
+            "data": {
+              "title": "Подозрение",
+              "text": "Ты был у Веры? Вижу по глазам — ты что-то узнал.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_84b0f1ba-e186-4824-bc64-31b17696e78e",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 990
+            },
+            "data": {
+              "title": "Намёк",
+              "text": "Спасибо за помощь. Но мертвецы всё равно приходят... Сходи к травнице Вере у леса.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_dcbdd50d-351a-4b09-b9ee-e1c213794398",
+            "kind": "npc",
+            "position": {
+              "x": 3010,
+              "y": 40
+            },
+            "data": {
+              "title": "Правда",
+              "text": "Амулет Яна?.. Я думал, это безделушка из старого склепа. Отнеси его Вере. Говорят, для обряда ей нужны осколки аметиста.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_72750544-65b0-492a-bc99-cfdfce552541",
+            "kind": "condition",
+            "position": {
+              "x": 2680,
+              "y": 230
+            },
+            "data": {
+              "title": "Обещал Вере молчать?",
+              "text": "",
+              "params": {
+                "test": "flagSet",
+                "flag": "обещал_вере"
+              }
+            }
+          },
+          {
+            "id": "node_273aa292-f623-4bd7-b697-d02e5139b73f",
+            "kind": "player",
+            "position": {
+              "x": 2020,
+              "y": 420
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Беда в амулете, который Ян принёс из склепа.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_ce5a1b47-d6fe-47e6-82e9-69a34734e1cd",
+            "kind": "action",
+            "position": {
+              "x": 2350,
+              "y": 420
+            },
+            "data": {
+              "title": "Запомнить выбор",
+              "text": "",
+              "params": {
+                "action": "setFlag",
+                "flag": "рассказал_мирону"
+              }
+            }
+          },
+          {
+            "id": "node_276c62dc-56c2-4ff9-a7c3-22a5fb606279",
+            "kind": "action",
+            "position": {
+              "x": 3010,
+              "y": 230
+            },
+            "data": {
+              "title": "Запомнить выбор",
+              "text": "",
+              "params": {
+                "action": "setFlag",
+                "flag": "нарушил_обещание"
+              }
+            }
+          },
+          {
+            "id": "node_dd361b08-2aff-48ae-8bf4-af921bd7d3ce",
+            "kind": "player",
+            "position": {
+              "x": 3340,
+              "y": 40
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Отнесу.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_ad55ed16-8d34-459e-bf1d-727efd86ed53",
+            "kind": "action",
+            "position": {
+              "x": 3670,
+              "y": 40
+            },
+            "data": {
+              "title": "Выдать «Очищение»",
+              "text": "",
+              "params": {
+                "action": "startQuest",
+                "questId": "quest_413cd909-5ed1-46c6-a1ad-d8749d4ebf9c"
+              }
+            }
+          },
+          {
+            "id": "node_588aa6cb-4c1d-4cfb-a93d-21a957793789",
+            "kind": "player",
+            "position": {
+              "x": 2020,
+              "y": 610
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Нет, ничего.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_4a822381-c531-4b3e-806b-7574a22e921b",
+            "kind": "npc",
+            "position": {
+              "x": 2350,
+              "y": 610
+            },
+            "data": {
+              "title": "Сомнение",
+              "text": "Что ж... Если что-то узнаешь — приходи.",
+              "params": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge_15a2f3a0-2ea9-462f-825c-5ff721a0dd04",
+            "source": "node_1999a7f9-7431-4cb8-8e08-427886bfe783",
+            "target": "node_488e0566-7687-49be-b114-46b86756357f",
+            "port": "next"
+          },
+          {
+            "id": "edge_e4eb359b-4359-48b8-9f7d-864b2a8eaa3d",
+            "source": "node_488e0566-7687-49be-b114-46b86756357f",
+            "target": "node_cf55a759-0c28-4389-af02-09380a5c9f2a",
+            "port": "next"
+          },
+          {
+            "id": "edge_3aeb4dfc-a6e8-4a26-b26b-e3d720876a10",
+            "source": "node_cf55a759-0c28-4389-af02-09380a5c9f2a",
+            "target": "node_b5566e6a-21de-462f-b69d-05b620f350b1",
+            "port": "next"
+          },
+          {
+            "id": "edge_1fb1820f-46c5-4031-943e-0d1d8c220ad0",
+            "source": "node_9051d3ec-9416-4c18-b4bf-f3e452e777cc",
+            "target": "node_1999a7f9-7431-4cb8-8e08-427886bfe783",
+            "port": "yes"
+          },
+          {
+            "id": "edge_b36d55eb-d977-4d19-81f5-d006782e0ce8",
+            "source": "node_9051d3ec-9416-4c18-b4bf-f3e452e777cc",
+            "target": "node_fe3a258a-60da-42f0-b10f-e81e465fc296",
+            "port": "no"
+          },
+          {
+            "id": "edge_a2f35bab-bd11-47b9-9819-6646bd0de274",
+            "source": "node_fe3a258a-60da-42f0-b10f-e81e465fc296",
+            "target": "node_31fd6870-e90c-446d-be13-9547829e651f",
+            "port": "yes"
+          },
+          {
+            "id": "edge_ae871fc4-3bcc-4ddd-b821-d90b142df6e0",
+            "source": "node_fe3a258a-60da-42f0-b10f-e81e465fc296",
+            "target": "node_39733b3d-2269-445c-b647-05a2fe523a8a",
+            "port": "no"
+          },
+          {
+            "id": "edge_6baf4ad7-5089-44d0-8d92-28bbb307b7eb",
+            "source": "node_f232bbc2-7c78-47c6-b2d3-9fc67d3937ca",
+            "target": "node_2531df6f-a2da-43c1-b175-8d133fee19f1",
+            "port": "next"
+          },
+          {
+            "id": "edge_b1cde7c6-a4d5-49cd-bf05-9e35815287fe",
+            "source": "node_2531df6f-a2da-43c1-b175-8d133fee19f1",
+            "target": "node_bb89ac1c-cdae-40e7-9aff-49787aac454d",
+            "port": "next"
+          },
+          {
+            "id": "edge_a4d4fb18-b6d2-4b4c-814d-6e2dad72eec7",
+            "source": "node_bb89ac1c-cdae-40e7-9aff-49787aac454d",
+            "target": "node_d564fa08-a94f-4893-8660-5723c8da8cec",
+            "port": "next"
+          },
+          {
+            "id": "edge_228b4646-a399-4b1f-b0e0-335b0036f680",
+            "source": "node_d564fa08-a94f-4893-8660-5723c8da8cec",
+            "target": "node_ca7faa48-f32c-4f55-9759-50c291ed4064",
+            "port": "next"
+          },
+          {
+            "id": "edge_6fbd941a-f635-49e0-9db4-4c1b898f0c3c",
+            "source": "node_ca7faa48-f32c-4f55-9759-50c291ed4064",
+            "target": "node_43e48f72-7090-498f-821b-df249d7822cb",
+            "port": "next"
+          },
+          {
+            "id": "edge_15414387-f3ed-4365-9d2d-baa05fe4e15a",
+            "source": "node_bb89ac1c-cdae-40e7-9aff-49787aac454d",
+            "target": "node_3844f802-e5e2-45d8-ab21-7d5d13d3f865",
+            "port": "next"
+          },
+          {
+            "id": "edge_cf001429-6225-4adb-8b0a-fb08dc48d5f8",
+            "source": "node_3844f802-e5e2-45d8-ab21-7d5d13d3f865",
+            "target": "node_de027678-8b83-40d5-b08e-1ad676c0b210",
+            "port": "next"
+          },
+          {
+            "id": "edge_713f367f-a0db-4d18-a648-f65ef31c4276",
+            "source": "node_f232bbc2-7c78-47c6-b2d3-9fc67d3937ca",
+            "target": "node_76bf14c9-2264-4d99-9124-47cc9bb56776",
+            "port": "next"
+          },
+          {
+            "id": "edge_0aa4dab6-b7f6-4ee5-9f3c-6edcafe68ca6",
+            "source": "node_76bf14c9-2264-4d99-9124-47cc9bb56776",
+            "target": "node_b230f351-b3a7-412f-a9e4-ec21b6b75368",
+            "port": "next"
+          },
+          {
+            "id": "edge_3f61e197-134f-4af3-b506-685af6ace41f",
+            "source": "node_b230f351-b3a7-412f-a9e4-ec21b6b75368",
+            "target": "node_f232bbc2-7c78-47c6-b2d3-9fc67d3937ca",
+            "port": "next"
+          },
+          {
+            "id": "edge_1815cf13-ad0f-4d4f-94ae-4e77db9369bd",
+            "source": "node_f232bbc2-7c78-47c6-b2d3-9fc67d3937ca",
+            "target": "node_070a9e44-11f1-484b-9a39-99e497ecd235",
+            "port": "next"
+          },
+          {
+            "id": "edge_04944115-aa29-4aff-a15b-1c55f8799c8d",
+            "source": "node_39733b3d-2269-445c-b647-05a2fe523a8a",
+            "target": "node_1705a7f0-3525-47d3-abed-fffd4e031577",
+            "port": "yes"
+          },
+          {
+            "id": "edge_a24120ac-a7c0-4409-bbfa-b823e2d61145",
+            "source": "node_39733b3d-2269-445c-b647-05a2fe523a8a",
+            "target": "node_f232bbc2-7c78-47c6-b2d3-9fc67d3937ca",
+            "port": "no"
+          },
+          {
+            "id": "edge_7d667f60-0d73-48e6-ba23-b083f3498b5f",
+            "source": "node_1705a7f0-3525-47d3-abed-fffd4e031577",
+            "target": "node_61c5dcee-b95a-45a3-b7ba-72830c6d6f8d",
+            "port": "yes"
+          },
+          {
+            "id": "edge_9d286471-c9c6-4f20-89fe-3fddabee63ff",
+            "source": "node_1705a7f0-3525-47d3-abed-fffd4e031577",
+            "target": "node_39016517-5600-483c-b793-f5bfc16398a8",
+            "port": "no"
+          },
+          {
+            "id": "edge_5c7fef99-5ea4-4b37-93c0-f8e5e464ae0f",
+            "source": "node_61c5dcee-b95a-45a3-b7ba-72830c6d6f8d",
+            "target": "node_f48c7ad6-ee04-408c-b00c-c8329836b33a",
+            "port": "yes"
+          },
+          {
+            "id": "edge_a8cae08d-8751-45ac-abbf-d4e6c08414f1",
+            "source": "node_61c5dcee-b95a-45a3-b7ba-72830c6d6f8d",
+            "target": "node_040f73f1-3fb3-458e-96a6-df5098b36cd3",
+            "port": "no"
+          },
+          {
+            "id": "edge_d9dde28f-947b-4627-a815-ab83d1d70960",
+            "source": "node_39016517-5600-483c-b793-f5bfc16398a8",
+            "target": "node_baa4984b-b5e6-4f4f-89d3-6e2ea783bb91",
+            "port": "yes"
+          },
+          {
+            "id": "edge_f7e4806b-7daf-46f5-bde2-8b040cd26f4f",
+            "source": "node_39016517-5600-483c-b793-f5bfc16398a8",
+            "target": "node_84b0f1ba-e186-4824-bc64-31b17696e78e",
+            "port": "no"
+          },
+          {
+            "id": "edge_c75c5690-f04f-4be3-9234-13102ac8acd1",
+            "source": "node_baa4984b-b5e6-4f4f-89d3-6e2ea783bb91",
+            "target": "node_273aa292-f623-4bd7-b697-d02e5139b73f",
+            "port": "next"
+          },
+          {
+            "id": "edge_cc31daa3-d5f8-47ac-bee5-40bf6f4f9b2f",
+            "source": "node_273aa292-f623-4bd7-b697-d02e5139b73f",
+            "target": "node_ce5a1b47-d6fe-47e6-82e9-69a34734e1cd",
+            "port": "next"
+          },
+          {
+            "id": "edge_cc087974-a5e5-4267-890f-329a5f14e10e",
+            "source": "node_ce5a1b47-d6fe-47e6-82e9-69a34734e1cd",
+            "target": "node_72750544-65b0-492a-bc99-cfdfce552541",
+            "port": "next"
+          },
+          {
+            "id": "edge_54fa1b52-8c15-45b7-bb52-dd4d31e37393",
+            "source": "node_276c62dc-56c2-4ff9-a7c3-22a5fb606279",
+            "target": "node_dcbdd50d-351a-4b09-b9ee-e1c213794398",
+            "port": "next"
+          },
+          {
+            "id": "edge_c76ace5f-4dfd-4334-b27c-ffb45908efc9",
+            "source": "node_72750544-65b0-492a-bc99-cfdfce552541",
+            "target": "node_276c62dc-56c2-4ff9-a7c3-22a5fb606279",
+            "port": "yes"
+          },
+          {
+            "id": "edge_58032f98-6c1f-4cde-8df5-5a60ab63205a",
+            "source": "node_72750544-65b0-492a-bc99-cfdfce552541",
+            "target": "node_dcbdd50d-351a-4b09-b9ee-e1c213794398",
+            "port": "no"
+          },
+          {
+            "id": "edge_1cf69cce-85c4-4556-a3dd-40f106fc48ee",
+            "source": "node_dcbdd50d-351a-4b09-b9ee-e1c213794398",
+            "target": "node_dd361b08-2aff-48ae-8bf4-af921bd7d3ce",
+            "port": "next"
+          },
+          {
+            "id": "edge_e2416714-2c51-4c20-8803-68cfe2264807",
+            "source": "node_dd361b08-2aff-48ae-8bf4-af921bd7d3ce",
+            "target": "node_ad55ed16-8d34-459e-bf1d-727efd86ed53",
+            "port": "next"
+          },
+          {
+            "id": "edge_5d16a8cf-d73a-4f5f-8d10-698d01a08b54",
+            "source": "node_baa4984b-b5e6-4f4f-89d3-6e2ea783bb91",
+            "target": "node_588aa6cb-4c1d-4cfb-a93d-21a957793789",
+            "port": "next"
+          },
+          {
+            "id": "edge_3a5149b4-1452-4908-a8f8-0f0b6040ee82",
+            "source": "node_588aa6cb-4c1d-4cfb-a93d-21a957793789",
+            "target": "node_4a822381-c531-4b3e-806b-7574a22e921b",
+            "port": "next"
+          }
+        ]
+      },
+      "behavior": {
+        "startNodeId": "node_ee00e6da-f64d-4d53-8b49-4a047b8ca94c",
+        "nodes": [
+          {
+            "id": "node_ee00e6da-f64d-4d53-8b49-4a047b8ca94c",
+            "kind": "event",
+            "position": {
+              "x": 60,
+              "y": 160
+            },
+            "data": {
+              "title": "Событие",
+              "text": "",
+              "params": {
+                "event": "damaged"
+              }
+            }
+          },
+          {
+            "id": "node_169fd790-2348-4610-9ba2-4c8eeab919b5",
+            "kind": "condition",
+            "position": {
+              "x": 400,
+              "y": 160
+            },
+            "data": {
+              "title": "Сильно ранен?",
+              "text": "",
+              "params": {
+                "test": "healthBelow",
+                "value": 10
+              }
+            }
+          },
+          {
+            "id": "node_6c3ad6ce-0d4b-47c4-b3d8-8b9d2cca29a6",
+            "kind": "action",
+            "position": {
+              "x": 740,
+              "y": 40
+            },
+            "data": {
+              "title": "Позвать на помощь",
+              "text": "Стража! Помогите!",
+              "params": {
+                "action": "say"
+              }
+            }
+          },
+          {
+            "id": "node_4e824862-55e6-46e2-9e30-2defc70cc872",
+            "kind": "action",
+            "position": {
+              "x": 740,
+              "y": 280
+            },
+            "data": {
+              "title": "Возмутиться",
+              "text": "Ай! За что?!",
+              "params": {
+                "action": "say"
+              }
+            }
+          },
+          {
+            "id": "node_dffeb1af-0be6-4797-926e-da673bfb26e9",
+            "kind": "event",
+            "position": {
+              "x": 60,
+              "y": 420
+            },
+            "data": {
+              "title": "Событие",
+              "text": "",
+              "params": {
+                "event": "interact"
+              }
+            }
+          },
+          {
+            "id": "node_1a9212a2-1519-42d7-9de6-030f380cf665",
+            "kind": "action",
+            "position": {
+              "x": 400,
+              "y": 420
+            },
+            "data": {
+              "title": "Действие",
+              "text": "",
+              "params": {
+                "action": "openDialogue"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge_7bb42312-9651-4a46-a3db-aaf4cd53a375",
+            "source": "node_ee00e6da-f64d-4d53-8b49-4a047b8ca94c",
+            "target": "node_169fd790-2348-4610-9ba2-4c8eeab919b5",
+            "port": "next"
+          },
+          {
+            "id": "edge_dfae36d1-c73a-4a3b-baac-cff87b79a57a",
+            "source": "node_169fd790-2348-4610-9ba2-4c8eeab919b5",
+            "target": "node_6c3ad6ce-0d4b-47c4-b3d8-8b9d2cca29a6",
+            "port": "yes"
+          },
+          {
+            "id": "edge_386598ef-8bae-4d67-bf60-17dc0fb800c3",
+            "source": "node_169fd790-2348-4610-9ba2-4c8eeab919b5",
+            "target": "node_4e824862-55e6-46e2-9e30-2defc70cc872",
+            "port": "no"
+          },
+          {
+            "id": "edge_8cc747c9-a48c-4821-9662-43a288b18926",
+            "source": "node_dffeb1af-0be6-4797-926e-da673bfb26e9",
+            "target": "node_1a9212a2-1519-42d7-9de6-030f380cf665",
+            "port": "next"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc_7d5ff1d7-643e-436e-918e-3a74f141c9ad",
+      "name": "Вера",
+      "role": "Травница у леса",
+      "appearance": {
+        "skin": "minecraft:player/alex",
+        "accent": "#74ce98",
+        "model": "player",
+        "slim": true
+      },
+      "stats": {
+        "health": 24,
+        "speed": 0.25
+      },
+      "equipment": {
+        "mainHand": "minecraft:poppy",
+        "offHand": "",
+        "head": "",
+        "chest": "",
+        "legs": "",
+        "feet": ""
+      },
+      "life": {
+        "invulnerable": true,
+        "respawn": true,
+        "respawnDelay": 30
+      },
+      "movement": {
+        "mode": "stand",
+        "radius": 8
+      },
+      "sounds": {
+        "ambient": "",
+        "interval": 20,
+        "hurt": "",
+        "death": "",
+        "talk": "minecraft:item.book.page_turn",
+        "voice": ""
+      },
+      "trade": {
+        "restockMinutes": 20,
+        "offers": [
+          {
+            "id": "offer_ff7b59c7-fc77-40ae-8ea9-2c844c90339d",
+            "buy": {
+              "item": "minecraft:emerald",
+              "count": 1
+            },
+            "buy2": {
+              "item": "",
+              "count": 1
+            },
+            "sell": {
+              "item": "minecraft:sweet_berries",
+              "count": 8
+            },
+            "stock": 16
+          },
+          {
+            "id": "offer_942aff58-35ca-4625-84a7-baa56ec58a27",
+            "buy": {
+              "item": "minecraft:emerald",
+              "count": 2
+            },
+            "buy2": {
+              "item": "",
+              "count": 1
+            },
+            "sell": {
+              "item": "minecraft:golden_carrot",
+              "count": 3
+            },
+            "stock": 8
+          },
+          {
+            "id": "offer_4fe4b5cb-b1a9-411f-a6b1-6548d66d73fa",
+            "buy": {
+              "item": "minecraft:emerald",
+              "count": 4
+            },
+            "buy2": {
+              "item": "minecraft:glass_bottle",
+              "count": 1
+            },
+            "sell": {
+              "item": "minecraft:honey_bottle",
+              "count": 1
+            },
+            "stock": 4
+          },
+          {
+            "id": "offer_99fea70a-687c-40ba-8cda-dd0302ea9498",
+            "buy": {
+              "item": "minecraft:poppy",
+              "count": 6
+            },
+            "buy2": {
+              "item": "",
+              "count": 1
+            },
+            "sell": {
+              "item": "minecraft:emerald",
+              "count": 1
+            },
+            "stock": 10
+          }
+        ]
+      },
+      "dialogue": {
+        "startNodeId": "node_56d7b7df-6570-46f4-9e3e-6c64f743491d",
+        "nodes": [
+          {
+            "id": "node_56d7b7df-6570-46f4-9e3e-6c64f743491d",
+            "kind": "condition",
+            "position": {
+              "x": 40,
+              "y": 40
+            },
+            "data": {
+              "title": "Игрок грубил?",
+              "text": "",
+              "params": {
+                "test": "flagSet",
+                "flag": "нагрубил_вере"
+              }
+            }
+          },
+          {
+            "id": "node_65bc8388-421f-4ac6-9dfc-0d281de81013",
+            "kind": "condition",
+            "position": {
+              "x": 370,
+              "y": 40
+            },
+            "data": {
+              "title": "Нарушил обещание?",
+              "text": "",
+              "params": {
+                "test": "flagSet",
+                "flag": "нарушил_обещание"
+              }
+            }
+          },
+          {
+            "id": "node_450bd271-a416-40d8-babd-7b0424185f2d",
+            "kind": "condition",
+            "position": {
+              "x": 700,
+              "y": 40
+            },
+            "data": {
+              "title": "Аметисты собраны?",
+              "text": "",
+              "params": {
+                "test": "questReady",
+                "questId": "quest_413cd909-5ed1-46c6-a1ad-d8749d4ebf9c"
+              }
+            }
+          },
+          {
+            "id": "node_769f492a-54f8-4c60-91cb-161e33ad3ea1",
+            "kind": "npc",
+            "position": {
+              "x": 370,
+              "y": 230
+            },
+            "data": {
+              "title": "Обида",
+              "text": "Я не разговариваю с грубиянами.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_a084058a-a44e-4db9-ba54-e04d5ed5d95f",
+            "kind": "player",
+            "position": {
+              "x": 700,
+              "y": 230
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Прости, я был неправ.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_e30f2492-4b72-4660-af98-056b6b753b13",
+            "kind": "action",
+            "position": {
+              "x": 1030,
+              "y": 40
+            },
+            "data": {
+              "title": "Забыть выбор",
+              "text": "",
+              "params": {
+                "action": "clearFlag",
+                "flag": "нагрубил_вере"
+              }
+            }
+          },
+          {
+            "id": "node_62c5138f-8157-43ab-a32c-da0c73bbc2ce",
+            "kind": "npc",
+            "position": {
+              "x": 1360,
+              "y": 40
+            },
+            "data": {
+              "title": "Прощение",
+              "text": "Ладно. Забудем. Что тебе нужно?",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_51f65bf6-d93a-4f82-a967-839c4b3ad1fe",
+            "kind": "player",
+            "position": {
+              "x": 700,
+              "y": 420
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Ну и ладно.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_6b1bc4ac-f425-40e6-980c-1ad11b6dd91a",
+            "kind": "condition",
+            "position": {
+              "x": 700,
+              "y": 610
+            },
+            "data": {
+              "title": "Уже отчитала?",
+              "text": "",
+              "params": {
+                "test": "flagSet",
+                "flag": "вера_отчитала"
+              }
+            }
+          },
+          {
+            "id": "node_347d2916-1142-41d4-9302-34e181b18bcb",
+            "kind": "npc",
+            "position": {
+              "x": 1030,
+              "y": 230
+            },
+            "data": {
+              "title": "Упрёк",
+              "text": "Ты обещал молчать, а сам всё рассказал Мирону... Я разочарована. Но, может, так и было нужно.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_45cb0f60-5f40-4373-b4a6-ef700a5525e1",
+            "kind": "action",
+            "position": {
+              "x": 1360,
+              "y": 230
+            },
+            "data": {
+              "title": "Запомнить выбор",
+              "text": "",
+              "params": {
+                "action": "setFlag",
+                "flag": "вера_отчитала"
+              }
+            }
+          },
+          {
+            "id": "node_ebfd2331-9541-4915-af59-bfef6f3251e3",
+            "kind": "condition",
+            "position": {
+              "x": 1030,
+              "y": 420
+            },
+            "data": {
+              "title": "Задание взято?",
+              "text": "",
+              "params": {
+                "test": "questActive",
+                "questId": "quest_413cd909-5ed1-46c6-a1ad-d8749d4ebf9c"
+              }
+            }
+          },
+          {
+            "id": "node_9e18064d-3cc1-4558-8c99-f575e614f758",
+            "kind": "npc",
+            "position": {
+              "x": 1030,
+              "y": 610
+            },
+            "data": {
+              "title": "Обряд",
+              "text": "Аметисты! Теперь я смогу снять проклятие.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_fda6c582-44c5-469d-8f7b-01a8333d14ee",
+            "kind": "player",
+            "position": {
+              "x": 1360,
+              "y": 420
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Держи.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_e9cfa8fb-7901-4cf8-bb74-cd7758421a78",
+            "kind": "action",
+            "position": {
+              "x": 1690,
+              "y": 40
+            },
+            "data": {
+              "title": "Завершить задание",
+              "text": "",
+              "params": {
+                "action": "finishQuest",
+                "questId": "quest_413cd909-5ed1-46c6-a1ad-d8749d4ebf9c"
+              }
+            }
+          },
+          {
+            "id": "node_82690ab6-9a66-421f-a20d-76c1e4890a62",
+            "kind": "npc",
+            "position": {
+              "x": 2020,
+              "y": 40
+            },
+            "data": {
+              "title": "Проклятие снято",
+              "text": "Готово. Амулет чист, мертвецы больше не придут в Ольховку.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_d99331cd-56ae-4d22-9cb0-946c52aff0ad",
+            "kind": "condition",
+            "position": {
+              "x": 1360,
+              "y": 610
+            },
+            "data": {
+              "title": "Амулет очищен?",
+              "text": "",
+              "params": {
+                "test": "questFinished",
+                "questId": "quest_413cd909-5ed1-46c6-a1ad-d8749d4ebf9c"
+              }
+            }
+          },
+          {
+            "id": "node_bb344984-c04e-458c-86d3-6de0c3ee2a02",
+            "kind": "npc",
+            "position": {
+              "x": 1360,
+              "y": 800
+            },
+            "data": {
+              "title": "Нужны аметисты",
+              "text": "Для обряда мне нужны 4 осколка аметиста. Ищи их в аметистовых жеодах под землёй.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_543a712d-d669-4733-b948-89d6e6ff0d63",
+            "kind": "condition",
+            "position": {
+              "x": 1690,
+              "y": 230
+            },
+            "data": {
+              "title": "Рассказала тайну?",
+              "text": "",
+              "params": {
+                "test": "flagSet",
+                "flag": "узнал_тайну"
+              }
+            }
+          },
+          {
+            "id": "node_723a1809-14d1-47e1-be8e-1c0f63f3533e",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 420
+            },
+            "data": {
+              "title": "Благодарность",
+              "text": "Ольховка спит спокойно. Спасибо тебе, друг.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_4a247e71-38f9-4991-9a05-5e243813f662",
+            "kind": "condition",
+            "position": {
+              "x": 2020,
+              "y": 230
+            },
+            "data": {
+              "title": "Игрок обещал молчать?",
+              "text": "",
+              "params": {
+                "test": "flagSet",
+                "flag": "обещал_вере"
+              }
+            }
+          },
+          {
+            "id": "node_9e488faf-c062-478c-9283-ef851a80733c",
+            "kind": "npc",
+            "position": {
+              "x": 2020,
+              "y": 420
+            },
+            "data": {
+              "title": "Знакомство",
+              "text": "Здравствуй, путник. Нечасто ко мне заходят.",
+              "params": {},
+              "variants": [
+                "А, гость. Проходи, только травы не трогай.",
+                "Здравствуй. Тише, отвар закипает."
+              ]
+            }
+          },
+          {
+            "id": "node_69940170-5d91-4b58-b144-18ba0b6b2b91",
+            "kind": "condition",
+            "position": {
+              "x": 2350,
+              "y": 40
+            },
+            "data": {
+              "title": "Мертвецы побеждены?",
+              "text": "",
+              "params": {
+                "test": "questFinished",
+                "questId": "quest_f13f24e0-6911-4e6f-a03d-eab624a3b476"
+              }
+            }
+          },
+          {
+            "id": "node_adb297ae-4a09-4b83-950d-14ffa13f5254",
+            "kind": "npc",
+            "position": {
+              "x": 2350,
+              "y": 230
+            },
+            "data": {
+              "title": "Ждёт",
+              "text": "Ты собирался рассказать Мирону. Сделай это — без него амулет не достать.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_db6dd15a-0853-42a1-b9c4-c4c6767c92a9",
+            "kind": "npc",
+            "position": {
+              "x": 2680,
+              "y": 40
+            },
+            "data": {
+              "title": "Слово сдержано",
+              "text": "Ты сдержал слово и прогнал мертвецов. Тогда сделаем иначе: я сплету оберег для всей деревни. Принеси 4 осколка аметиста.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_210f8f6c-2898-4a0c-8aea-6571602227b5",
+            "kind": "npc",
+            "position": {
+              "x": 2680,
+              "y": 230
+            },
+            "data": {
+              "title": "Сначала мертвецы",
+              "text": "Мирон ещё не знает? Хорошо. Сначала разберись с мертвецами, потом поговорим.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_4da65462-ce65-4a33-a876-e145c783d3d7",
+            "kind": "player",
+            "position": {
+              "x": 3010,
+              "y": 40
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Принесу.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_2303c9cd-69fb-4a07-b7a3-f3362258db83",
+            "kind": "action",
+            "position": {
+              "x": 3340,
+              "y": 40
+            },
+            "data": {
+              "title": "Выдать «Очищение»",
+              "text": "",
+              "params": {
+                "action": "startQuest",
+                "questId": "quest_413cd909-5ed1-46c6-a1ad-d8749d4ebf9c"
+              }
+            }
+          },
+          {
+            "id": "node_937437ea-7112-47bf-b888-495442462d61",
+            "kind": "npc",
+            "position": {
+              "x": 3010,
+              "y": 230
+            },
+            "data": {
+              "title": "Тайна",
+              "text": "Мертвецы — лишь следствие. Сын Мирона, Ян, принёс из старого склепа [фиолетовый]проклятый амулет[/].",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_4a266ce8-65ed-43ee-8d5c-15556932d11d",
+            "kind": "npc",
+            "position": {
+              "x": 2680,
+              "y": 420
+            },
+            "data": {
+              "title": "Шёпот",
+              "text": "*Вера понижает голос и оглядывается на дверь.*",
+              "params": {
+                "speaker": "narrator"
+              }
+            }
+          },
+          {
+            "id": "node_c0c374f0-df84-448c-93ad-6915c62ff243",
+            "kind": "player",
+            "position": {
+              "x": 2350,
+              "y": 420
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Мирон говорит, по ночам приходят мертвецы.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_a4b9cbef-b7be-43cd-95e4-07c8e65ec077",
+            "kind": "npc",
+            "position": {
+              "x": 4000,
+              "y": 40
+            },
+            "data": {
+              "title": "Просьба",
+              "text": "Только не говори Мирону, что это я сказала: он и так зовёт меня ведьмой.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_cabdf5d7-51ee-4d07-9a78-70e6047308f6",
+            "kind": "npc",
+            "position": {
+              "x": 3670,
+              "y": 40
+            },
+            "data": {
+              "title": "Чутьё",
+              "text": "*Она боится не мертвецов, а Мирона.*",
+              "params": {
+                "speaker": "narrator",
+                "passiveSkill": "empathy",
+                "passiveValue": 3
+              }
+            }
+          },
+          {
+            "id": "node_e199baff-67ab-4ed7-b3ab-ab4fbe85efb2",
+            "kind": "action",
+            "position": {
+              "x": 3340,
+              "y": 230
+            },
+            "data": {
+              "title": "Запомнить выбор",
+              "text": "",
+              "params": {
+                "action": "setFlag",
+                "flag": "узнал_тайну"
+              }
+            }
+          },
+          {
+            "id": "node_722ea198-4fa8-4610-8185-be29fddb8f6d",
+            "kind": "player",
+            "position": {
+              "x": 4330,
+              "y": 40
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Обещаю молчать.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_fef7e290-d2ca-4177-9636-19c6dcd98b6d",
+            "kind": "action",
+            "position": {
+              "x": 4660,
+              "y": 40
+            },
+            "data": {
+              "title": "Запомнить выбор",
+              "text": "",
+              "params": {
+                "action": "setFlag",
+                "flag": "обещал_вере"
+              }
+            }
+          },
+          {
+            "id": "node_478beedd-418a-4b23-91eb-3b671d2053ba",
+            "kind": "action",
+            "position": {
+              "x": 4990,
+              "y": 40
+            },
+            "data": {
+              "title": "Доверие +1",
+              "text": "",
+              "params": {
+                "action": "setVar",
+                "var": "доверие_веры",
+                "op": "add",
+                "value": 1
+              }
+            }
+          },
+          {
+            "id": "node_3028142b-ba57-40fd-9a62-ef4936e6c74a",
+            "kind": "npc",
+            "position": {
+              "x": 5320,
+              "y": 40
+            },
+            "data": {
+              "title": "Благодарность за доверие",
+              "text": "Спасибо. Сдержишь слово — я найду другой способ помочь.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_51836040-22ce-47cd-b10c-ca61153ff3f1",
+            "kind": "player",
+            "position": {
+              "x": 4330,
+              "y": 230
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Он должен знать правду.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_9c58d8ac-17bc-4d5c-bbb4-d4af64e19077",
+            "kind": "npc",
+            "position": {
+              "x": 4660,
+              "y": 230
+            },
+            "data": {
+              "title": "Вздох",
+              "text": "Делай как знаешь... Только амулет без меня не очистить.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_cdc60d9d-e6a9-4fd5-9aab-03b1f5adc907",
+            "kind": "player",
+            "position": {
+              "x": 2350,
+              "y": 610
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Просто проходил мимо.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_4c73f439-d214-44dd-81c8-4068cfd68515",
+            "kind": "npc",
+            "position": {
+              "x": 2680,
+              "y": 610
+            },
+            "data": {
+              "title": "Травы",
+              "text": "Заходи, если понадобятся травы.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_7e93f656-a976-4765-9ca1-5c76a4b90fca",
+            "kind": "player",
+            "position": {
+              "x": 2350,
+              "y": 800
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Покажи свои травы.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_c98f60b7-9684-4d3d-a635-45b7b813af24",
+            "kind": "action",
+            "position": {
+              "x": 2680,
+              "y": 800
+            },
+            "data": {
+              "title": "Открыть лавку",
+              "text": "",
+              "params": {
+                "action": "openTrade"
+              }
+            }
+          },
+          {
+            "id": "node_b5760813-3c0c-4b88-8688-0f9c2f3c1763",
+            "kind": "player",
+            "position": {
+              "x": 2350,
+              "y": 990
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Некогда мне слушать бабкины сказки.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_bb358127-9ab3-47a2-bf71-54798b6af99a",
+            "kind": "action",
+            "position": {
+              "x": 2680,
+              "y": 990
+            },
+            "data": {
+              "title": "Запомнить выбор",
+              "text": "",
+              "params": {
+                "action": "setFlag",
+                "flag": "нагрубил_вере"
+              }
+            }
+          },
+          {
+            "id": "node_fcbef074-5685-4b8a-9e29-f89eb40850d7",
+            "kind": "npc",
+            "position": {
+              "x": 3010,
+              "y": 420
+            },
+            "data": {
+              "title": "Оскорблена",
+              "text": "Тогда и мне некогда с тобой говорить.",
+              "params": {}
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge_27dccdea-29bf-4ba4-895a-1eabed88f577",
+            "source": "node_56d7b7df-6570-46f4-9e3e-6c64f743491d",
+            "target": "node_769f492a-54f8-4c60-91cb-161e33ad3ea1",
+            "port": "yes"
+          },
+          {
+            "id": "edge_dfcf014b-6d35-4d2d-a351-e3ffae3b424f",
+            "source": "node_56d7b7df-6570-46f4-9e3e-6c64f743491d",
+            "target": "node_65bc8388-421f-4ac6-9dfc-0d281de81013",
+            "port": "no"
+          },
+          {
+            "id": "edge_e95342ab-04c2-40fc-adda-94d81ec88361",
+            "source": "node_769f492a-54f8-4c60-91cb-161e33ad3ea1",
+            "target": "node_a084058a-a44e-4db9-ba54-e04d5ed5d95f",
+            "port": "next"
+          },
+          {
+            "id": "edge_8bb67b91-f64d-457a-8333-e9806b7444a5",
+            "source": "node_a084058a-a44e-4db9-ba54-e04d5ed5d95f",
+            "target": "node_e30f2492-4b72-4660-af98-056b6b753b13",
+            "port": "next"
+          },
+          {
+            "id": "edge_e185bedb-ce19-45aa-b7e3-25927bdac37b",
+            "source": "node_e30f2492-4b72-4660-af98-056b6b753b13",
+            "target": "node_62c5138f-8157-43ab-a32c-da0c73bbc2ce",
+            "port": "next"
+          },
+          {
+            "id": "edge_b7a97f8c-9840-4d4a-9fa5-c114553bc8c4",
+            "source": "node_62c5138f-8157-43ab-a32c-da0c73bbc2ce",
+            "target": "node_65bc8388-421f-4ac6-9dfc-0d281de81013",
+            "port": "next"
+          },
+          {
+            "id": "edge_89d9fbf2-f429-41c2-9b99-8518450f73f1",
+            "source": "node_769f492a-54f8-4c60-91cb-161e33ad3ea1",
+            "target": "node_51f65bf6-d93a-4f82-a967-839c4b3ad1fe",
+            "port": "next"
+          },
+          {
+            "id": "edge_0df29ad2-955d-4f4b-8675-4a6c23a9953e",
+            "source": "node_65bc8388-421f-4ac6-9dfc-0d281de81013",
+            "target": "node_6b1bc4ac-f425-40e6-980c-1ad11b6dd91a",
+            "port": "yes"
+          },
+          {
+            "id": "edge_f016a4af-8d47-4ba2-9d8b-8dd793e60572",
+            "source": "node_65bc8388-421f-4ac6-9dfc-0d281de81013",
+            "target": "node_450bd271-a416-40d8-babd-7b0424185f2d",
+            "port": "no"
+          },
+          {
+            "id": "edge_ad0915cd-9442-44b0-874e-9f65e064d269",
+            "source": "node_347d2916-1142-41d4-9302-34e181b18bcb",
+            "target": "node_45cb0f60-5f40-4373-b4a6-ef700a5525e1",
+            "port": "next"
+          },
+          {
+            "id": "edge_91890e84-c20c-468f-9458-413e031fce8e",
+            "source": "node_45cb0f60-5f40-4373-b4a6-ef700a5525e1",
+            "target": "node_450bd271-a416-40d8-babd-7b0424185f2d",
+            "port": "next"
+          },
+          {
+            "id": "edge_4a81a3cd-8c11-4d6e-b5ea-8603f85cc856",
+            "source": "node_6b1bc4ac-f425-40e6-980c-1ad11b6dd91a",
+            "target": "node_450bd271-a416-40d8-babd-7b0424185f2d",
+            "port": "yes"
+          },
+          {
+            "id": "edge_58426b7d-53f8-4629-ae5c-dbe66a116bea",
+            "source": "node_6b1bc4ac-f425-40e6-980c-1ad11b6dd91a",
+            "target": "node_347d2916-1142-41d4-9302-34e181b18bcb",
+            "port": "no"
+          },
+          {
+            "id": "edge_b2a23130-f828-4690-8f81-0d2a8366ece9",
+            "source": "node_9e18064d-3cc1-4558-8c99-f575e614f758",
+            "target": "node_fda6c582-44c5-469d-8f7b-01a8333d14ee",
+            "port": "next"
+          },
+          {
+            "id": "edge_c5a53e6c-3177-4069-b45f-6f875e7b7823",
+            "source": "node_fda6c582-44c5-469d-8f7b-01a8333d14ee",
+            "target": "node_e9cfa8fb-7901-4cf8-bb74-cd7758421a78",
+            "port": "next"
+          },
+          {
+            "id": "edge_ad582cd6-1211-4167-bf10-41a1d686b8eb",
+            "source": "node_e9cfa8fb-7901-4cf8-bb74-cd7758421a78",
+            "target": "node_82690ab6-9a66-421f-a20d-76c1e4890a62",
+            "port": "next"
+          },
+          {
+            "id": "edge_0c284e9b-f334-4d26-9c10-3187f1a892b4",
+            "source": "node_450bd271-a416-40d8-babd-7b0424185f2d",
+            "target": "node_9e18064d-3cc1-4558-8c99-f575e614f758",
+            "port": "yes"
+          },
+          {
+            "id": "edge_71fdb1cf-6328-4cc3-a786-2954006725ec",
+            "source": "node_450bd271-a416-40d8-babd-7b0424185f2d",
+            "target": "node_ebfd2331-9541-4915-af59-bfef6f3251e3",
+            "port": "no"
+          },
+          {
+            "id": "edge_281b65a4-8970-4cfb-9066-56b270095654",
+            "source": "node_ebfd2331-9541-4915-af59-bfef6f3251e3",
+            "target": "node_bb344984-c04e-458c-86d3-6de0c3ee2a02",
+            "port": "yes"
+          },
+          {
+            "id": "edge_8ae80c19-b4aa-46ac-b18f-e5bf83ae859d",
+            "source": "node_ebfd2331-9541-4915-af59-bfef6f3251e3",
+            "target": "node_d99331cd-56ae-4d22-9cb0-946c52aff0ad",
+            "port": "no"
+          },
+          {
+            "id": "edge_009127c3-00ae-4776-9dc1-2d47c4f73d6a",
+            "source": "node_d99331cd-56ae-4d22-9cb0-946c52aff0ad",
+            "target": "node_723a1809-14d1-47e1-be8e-1c0f63f3533e",
+            "port": "yes"
+          },
+          {
+            "id": "edge_035355c7-8aae-4136-8b43-f01b4a6471e7",
+            "source": "node_d99331cd-56ae-4d22-9cb0-946c52aff0ad",
+            "target": "node_543a712d-d669-4733-b948-89d6e6ff0d63",
+            "port": "no"
+          },
+          {
+            "id": "edge_f84d97da-f3a3-4f29-a520-8fba4e239b1a",
+            "source": "node_543a712d-d669-4733-b948-89d6e6ff0d63",
+            "target": "node_4a247e71-38f9-4991-9a05-5e243813f662",
+            "port": "yes"
+          },
+          {
+            "id": "edge_b2571397-d910-4172-a7cb-95d3d1b13b77",
+            "source": "node_543a712d-d669-4733-b948-89d6e6ff0d63",
+            "target": "node_9e488faf-c062-478c-9283-ef851a80733c",
+            "port": "no"
+          },
+          {
+            "id": "edge_128e61f8-52df-477b-9978-4cd55be4a476",
+            "source": "node_4a247e71-38f9-4991-9a05-5e243813f662",
+            "target": "node_69940170-5d91-4b58-b144-18ba0b6b2b91",
+            "port": "yes"
+          },
+          {
+            "id": "edge_8e7c39e1-a9c2-483a-a7fd-59723c09901e",
+            "source": "node_4a247e71-38f9-4991-9a05-5e243813f662",
+            "target": "node_adb297ae-4a09-4b83-950d-14ffa13f5254",
+            "port": "no"
+          },
+          {
+            "id": "edge_067230f6-c643-4d3a-b1b6-72dcd7d595a3",
+            "source": "node_69940170-5d91-4b58-b144-18ba0b6b2b91",
+            "target": "node_db6dd15a-0853-42a1-b9c4-c4c6767c92a9",
+            "port": "yes"
+          },
+          {
+            "id": "edge_6112ee02-7fa4-4c3c-835d-390d149c7c2e",
+            "source": "node_69940170-5d91-4b58-b144-18ba0b6b2b91",
+            "target": "node_210f8f6c-2898-4a0c-8aea-6571602227b5",
+            "port": "no"
+          },
+          {
+            "id": "edge_83f7f212-9305-4845-af32-4f0eff36fb26",
+            "source": "node_db6dd15a-0853-42a1-b9c4-c4c6767c92a9",
+            "target": "node_4da65462-ce65-4a33-a876-e145c783d3d7",
+            "port": "next"
+          },
+          {
+            "id": "edge_b08d619a-7f86-4ed3-949a-eb8532d6462e",
+            "source": "node_4da65462-ce65-4a33-a876-e145c783d3d7",
+            "target": "node_2303c9cd-69fb-4a07-b7a3-f3362258db83",
+            "port": "next"
+          },
+          {
+            "id": "edge_e09a244b-ef46-4e47-8f7a-5a1771fafb58",
+            "source": "node_9e488faf-c062-478c-9283-ef851a80733c",
+            "target": "node_c0c374f0-df84-448c-93ad-6915c62ff243",
+            "port": "next"
+          },
+          {
+            "id": "edge_98b6be4e-e4d6-4324-845a-d229b7b197de",
+            "source": "node_c0c374f0-df84-448c-93ad-6915c62ff243",
+            "target": "node_4a266ce8-65ed-43ee-8d5c-15556932d11d",
+            "port": "next"
+          },
+          {
+            "id": "edge_f5454fe6-03b5-4fff-9712-131a9bdbf4c7",
+            "source": "node_4a266ce8-65ed-43ee-8d5c-15556932d11d",
+            "target": "node_937437ea-7112-47bf-b888-495442462d61",
+            "port": "next"
+          },
+          {
+            "id": "edge_6cd8793f-165c-416e-bcdc-2cd27f233582",
+            "source": "node_937437ea-7112-47bf-b888-495442462d61",
+            "target": "node_e199baff-67ab-4ed7-b3ab-ab4fbe85efb2",
+            "port": "next"
+          },
+          {
+            "id": "edge_3d0a45a1-dd41-4204-8e55-fc8d004187bb",
+            "source": "node_e199baff-67ab-4ed7-b3ab-ab4fbe85efb2",
+            "target": "node_cabdf5d7-51ee-4d07-9a78-70e6047308f6",
+            "port": "next"
+          },
+          {
+            "id": "edge_4646f6d9-72d5-41ed-9894-5d2d54514101",
+            "source": "node_cabdf5d7-51ee-4d07-9a78-70e6047308f6",
+            "target": "node_a4b9cbef-b7be-43cd-95e4-07c8e65ec077",
+            "port": "next"
+          },
+          {
+            "id": "edge_98745815-b921-4fdc-aff9-4ae3bc6b2cb5",
+            "source": "node_a4b9cbef-b7be-43cd-95e4-07c8e65ec077",
+            "target": "node_722ea198-4fa8-4610-8185-be29fddb8f6d",
+            "port": "next"
+          },
+          {
+            "id": "edge_96794121-dc9e-43e4-a12f-75921f6a7a66",
+            "source": "node_722ea198-4fa8-4610-8185-be29fddb8f6d",
+            "target": "node_fef7e290-d2ca-4177-9636-19c6dcd98b6d",
+            "port": "next"
+          },
+          {
+            "id": "edge_31c23cec-07b4-4dc5-9db6-bae73f7bb0b6",
+            "source": "node_fef7e290-d2ca-4177-9636-19c6dcd98b6d",
+            "target": "node_478beedd-418a-4b23-91eb-3b671d2053ba",
+            "port": "next"
+          },
+          {
+            "id": "edge_332e0b93-6f97-42d4-bbbc-6e3cc1a83796",
+            "source": "node_478beedd-418a-4b23-91eb-3b671d2053ba",
+            "target": "node_3028142b-ba57-40fd-9a62-ef4936e6c74a",
+            "port": "next"
+          },
+          {
+            "id": "edge_a14c3cb5-9dd6-466e-8765-bec6f1e08deb",
+            "source": "node_a4b9cbef-b7be-43cd-95e4-07c8e65ec077",
+            "target": "node_51836040-22ce-47cd-b10c-ca61153ff3f1",
+            "port": "next"
+          },
+          {
+            "id": "edge_d811a135-9c06-46ae-b1b3-5cad16635d60",
+            "source": "node_51836040-22ce-47cd-b10c-ca61153ff3f1",
+            "target": "node_9c58d8ac-17bc-4d5c-bbb4-d4af64e19077",
+            "port": "next"
+          },
+          {
+            "id": "edge_947ed7ab-5dda-4621-bf4b-cbbf847b7edc",
+            "source": "node_9e488faf-c062-478c-9283-ef851a80733c",
+            "target": "node_cdc60d9d-e6a9-4fd5-9aab-03b1f5adc907",
+            "port": "next"
+          },
+          {
+            "id": "edge_8f378494-0b93-4a99-9c5a-8edac124f5dd",
+            "source": "node_cdc60d9d-e6a9-4fd5-9aab-03b1f5adc907",
+            "target": "node_4c73f439-d214-44dd-81c8-4068cfd68515",
+            "port": "next"
+          },
+          {
+            "id": "edge_f767161b-a01c-4049-918a-fa48db71ebbd",
+            "source": "node_9e488faf-c062-478c-9283-ef851a80733c",
+            "target": "node_7e93f656-a976-4765-9ca1-5c76a4b90fca",
+            "port": "next"
+          },
+          {
+            "id": "edge_771d2b77-bf57-4acb-8b31-3d469c0179f2",
+            "source": "node_7e93f656-a976-4765-9ca1-5c76a4b90fca",
+            "target": "node_c98f60b7-9684-4d3d-a635-45b7b813af24",
+            "port": "next"
+          },
+          {
+            "id": "edge_efdcb41e-49af-43ff-9000-2d976c1bb82b",
+            "source": "node_9e488faf-c062-478c-9283-ef851a80733c",
+            "target": "node_b5760813-3c0c-4b88-8688-0f9c2f3c1763",
+            "port": "next"
+          },
+          {
+            "id": "edge_0eb856d5-6cc8-426a-a443-5bca1972706c",
+            "source": "node_b5760813-3c0c-4b88-8688-0f9c2f3c1763",
+            "target": "node_bb358127-9ab3-47a2-bf71-54798b6af99a",
+            "port": "next"
+          },
+          {
+            "id": "edge_54435ec0-e4c3-4739-8008-197386993dbc",
+            "source": "node_bb358127-9ab3-47a2-bf71-54798b6af99a",
+            "target": "node_fcbef074-5685-4b8a-9e29-f89eb40850d7",
+            "port": "next"
+          }
+        ]
+      },
+      "behavior": {
+        "startNodeId": "node_b07335f5-0c75-4777-8c58-ff01c3a7d5b0",
+        "nodes": [
+          {
+            "id": "node_b07335f5-0c75-4777-8c58-ff01c3a7d5b0",
+            "kind": "event",
+            "position": {
+              "x": 60,
+              "y": 160
+            },
+            "data": {
+              "title": "Событие",
+              "text": "",
+              "params": {
+                "event": "damaged"
+              }
+            }
+          },
+          {
+            "id": "node_34ccd336-5fd3-4467-9e4c-dc3d163fbdc1",
+            "kind": "condition",
+            "position": {
+              "x": 400,
+              "y": 160
+            },
+            "data": {
+              "title": "Сильно ранен?",
+              "text": "",
+              "params": {
+                "test": "healthBelow",
+                "value": 10
+              }
+            }
+          },
+          {
+            "id": "node_831f9520-d941-48b4-b169-56b4fb7922d6",
+            "kind": "action",
+            "position": {
+              "x": 740,
+              "y": 40
+            },
+            "data": {
+              "title": "Позвать на помощь",
+              "text": "Духи леса, защитите меня!",
+              "params": {
+                "action": "say"
+              }
+            }
+          },
+          {
+            "id": "node_912b5b66-4c8b-4200-8578-6fb27170cbed",
+            "kind": "action",
+            "position": {
+              "x": 740,
+              "y": 280
+            },
+            "data": {
+              "title": "Возмутиться",
+              "text": "Ай! За что?!",
+              "params": {
+                "action": "say"
+              }
+            }
+          },
+          {
+            "id": "node_750467ea-159f-4426-be8b-aa0424b8f5bc",
+            "kind": "event",
+            "position": {
+              "x": 60,
+              "y": 420
+            },
+            "data": {
+              "title": "Событие",
+              "text": "",
+              "params": {
+                "event": "interact"
+              }
+            }
+          },
+          {
+            "id": "node_4cbcb392-a404-4a13-9471-d8ad75488d0b",
+            "kind": "action",
+            "position": {
+              "x": 400,
+              "y": 420
+            },
+            "data": {
+              "title": "Действие",
+              "text": "",
+              "params": {
+                "action": "openDialogue"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge_f5e78503-f646-4bbe-9689-7ceff2931de6",
+            "source": "node_b07335f5-0c75-4777-8c58-ff01c3a7d5b0",
+            "target": "node_34ccd336-5fd3-4467-9e4c-dc3d163fbdc1",
+            "port": "next"
+          },
+          {
+            "id": "edge_51406590-8bfc-4f34-b8be-c7a0887031b2",
+            "source": "node_34ccd336-5fd3-4467-9e4c-dc3d163fbdc1",
+            "target": "node_831f9520-d941-48b4-b169-56b4fb7922d6",
+            "port": "yes"
+          },
+          {
+            "id": "edge_22538fc0-78f8-44f8-a17f-bcc1923132e7",
+            "source": "node_34ccd336-5fd3-4467-9e4c-dc3d163fbdc1",
+            "target": "node_912b5b66-4c8b-4200-8578-6fb27170cbed",
+            "port": "no"
+          },
+          {
+            "id": "edge_65e2cb65-eb13-4f19-999a-bd9e5a3a3a16",
+            "source": "node_750467ea-159f-4426-be8b-aa0424b8f5bc",
+            "target": "node_4cbcb392-a404-4a13-9471-d8ad75488d0b",
+            "port": "next"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc_d56107d2-5aed-48b6-aab7-0d9d14d5c201",
+      "name": "Борис",
+      "role": "Стражник",
+      "appearance": {
+        "skin": "minecraft:player/kai",
+        "accent": "#92b7ff",
+        "model": "player",
+        "slim": false
+      },
+      "stats": {
+        "health": 40,
+        "speed": 0.25
+      },
+      "equipment": {
+        "mainHand": "minecraft:iron_sword",
+        "offHand": "minecraft:shield",
+        "head": "minecraft:iron_helmet",
+        "chest": "minecraft:iron_chestplate",
+        "legs": "minecraft:iron_leggings",
+        "feet": "minecraft:iron_boots"
+      },
+      "life": {
+        "invulnerable": false,
+        "respawn": true,
+        "respawnDelay": 10
+      },
+      "movement": {
+        "mode": "patrol",
+        "radius": 8
+      },
+      "sounds": {
+        "ambient": "",
+        "interval": 20,
+        "hurt": "minecraft:entity.iron_golem.hurt",
+        "death": "",
+        "talk": "minecraft:block.anvil.use"
+      },
+      "trade": {
+        "restockMinutes": 20,
+        "offers": []
+      },
+      "dialogue": {
+        "startNodeId": "node_2a0de433-f80d-4d38-9266-8db2c2aed0a4",
+        "nodes": [
+          {
+            "id": "node_2a0de433-f80d-4d38-9266-8db2c2aed0a4",
+            "kind": "condition",
+            "position": {
+              "x": 40,
+              "y": 40
+            },
+            "data": {
+              "title": "Есть 3 слитка железа?",
+              "text": "",
+              "params": {
+                "test": "hasItem",
+                "item": "minecraft:iron_ingot",
+                "count": 3
+              }
+            }
+          },
+          {
+            "id": "node_6ac6e99e-b31f-4b6d-b2c8-50ab0300c011",
+            "kind": "condition",
+            "position": {
+              "x": 370,
+              "y": 40
+            },
+            "data": {
+              "title": "Ночь?",
+              "text": "",
+              "params": {
+                "test": "timeIs",
+                "value": "night"
+              }
+            }
+          },
+          {
+            "id": "node_52b8a9cd-d946-499b-96dc-f7008a679559",
+            "kind": "npc",
+            "position": {
+              "x": 370,
+              "y": 230
+            },
+            "data": {
+              "title": "Кузнец",
+              "text": "Это железо? Отдай мне три слитка — выкую тебе меч, раз уж ты помогаешь деревне.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_2cce8689-3dcf-41e3-bee6-e34516044dc4",
+            "kind": "player",
+            "position": {
+              "x": 700,
+              "y": 40
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Держи, куй.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_16ddf787-7b4d-4035-b389-5dcdb5deaa9e",
+            "kind": "action",
+            "position": {
+              "x": 1030,
+              "y": 40
+            },
+            "data": {
+              "title": "Забрать железо",
+              "text": "",
+              "params": {
+                "action": "takeItem",
+                "item": "minecraft:iron_ingot",
+                "count": 3
+              }
+            }
+          },
+          {
+            "id": "node_a69a5b44-5d2c-4908-ac63-f1d7b32ddc40",
+            "kind": "action",
+            "position": {
+              "x": 1360,
+              "y": 40
+            },
+            "data": {
+              "title": "Звон наковальни",
+              "text": "",
+              "params": {
+                "action": "playSound",
+                "sound": "minecraft:block.anvil.use"
+              }
+            }
+          },
+          {
+            "id": "node_ed055776-96ca-4ae8-acc4-1dc1ab9eb9e4",
+            "kind": "action",
+            "position": {
+              "x": 1690,
+              "y": 40
+            },
+            "data": {
+              "title": "Искры",
+              "text": "",
+              "params": {
+                "action": "particles",
+                "particle": "minecraft:crit",
+                "count": 20
+              }
+            }
+          },
+          {
+            "id": "node_6af3fba4-d5bc-4dac-a55a-a20ec3601ff2",
+            "kind": "action",
+            "position": {
+              "x": 2020,
+              "y": 40
+            },
+            "data": {
+              "title": "Выдать меч",
+              "text": "",
+              "params": {
+                "action": "giveItem",
+                "item": "minecraft:iron_sword",
+                "count": 1
+              }
+            }
+          },
+          {
+            "id": "node_451e1f18-503a-499c-ae9e-44325902585f",
+            "kind": "npc",
+            "position": {
+              "x": 2350,
+              "y": 40
+            },
+            "data": {
+              "title": "Готово",
+              "text": "Держи. Острый, как язык Веры.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_ff9b8ebb-2442-4e8e-9840-6f299ab39488",
+            "kind": "player",
+            "position": {
+              "x": 700,
+              "y": 230
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Оставлю себе.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_8b156b3a-1521-40c9-a03f-4427e6e8d183",
+            "kind": "condition",
+            "position": {
+              "x": 700,
+              "y": 420
+            },
+            "data": {
+              "title": "Идёт дождь?",
+              "text": "",
+              "params": {
+                "test": "raining"
+              }
+            }
+          },
+          {
+            "id": "node_3dbbae1e-8123-4fae-be9e-3c05792368a0",
+            "kind": "npc",
+            "position": {
+              "x": 700,
+              "y": 610
+            },
+            "data": {
+              "title": "Ночной дозор",
+              "text": "Ночью у леса опасно, {player}. Держись ближе к факелам.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_8fc97ad1-4544-45be-8f68-d0f4ed8ab4a1",
+            "kind": "npc",
+            "position": {
+              "x": 1030,
+              "y": 230
+            },
+            "data": {
+              "title": "Под дождём",
+              "text": "Опять льёт. Мертвецам-то что, а у меня доспех ржавеет.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_df3833f1-c796-4cc6-a143-3c957377a450",
+            "kind": "npc",
+            "position": {
+              "x": 1030,
+              "y": 420
+            },
+            "data": {
+              "title": "Спокойный день",
+              "text": "Спокойный сегодня день. Побольше бы таких.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_95b61d34-afd7-4d6b-86a4-55505868926f",
+            "kind": "player",
+            "position": {
+              "x": 1360,
+              "y": 230
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Как служба?",
+              "params": {
+                "once": true
+              }
+            }
+          },
+          {
+            "id": "node_33aa5281-7bf1-45c7-b9dd-93c840f38e07",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 230
+            },
+            "data": {
+              "title": "Служба",
+              "text": "Скучно. Но лучше скучно, чем страшно.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_c9242a1e-69a4-4c7c-8c45-a7c784daeb9c",
+            "kind": "player",
+            "position": {
+              "x": 1360,
+              "y": 420
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Одолжи мне щит на ночь.",
+              "params": {
+                "check": true,
+                "checkSkill": "persuasion",
+                "checkSkillPer": 10,
+                "checkBase": 30,
+                "checkVar": "доверие_веры",
+                "checkPer": 20
+              }
+            }
+          },
+          {
+            "id": "node_b7b0fb80-0d55-495f-95f6-4e398b754b7a",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 420
+            },
+            "data": {
+              "title": "Одолжил",
+              "text": "Ладно, Вера за тебя ручается. Держи, только верни!",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_fe1679ff-eaf3-47f4-afdc-28c55ac9f24f",
+            "kind": "action",
+            "position": {
+              "x": 2020,
+              "y": 230
+            },
+            "data": {
+              "title": "Выдать щит",
+              "text": "",
+              "params": {
+                "action": "giveItem",
+                "item": "minecraft:shield",
+                "count": 1
+              }
+            }
+          },
+          {
+            "id": "node_8b187f70-db07-41c3-bbfa-24a6f1b805e7",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 610
+            },
+            "data": {
+              "title": "Отказ",
+              "text": "Ещё чего! Щит стражника — не игрушка.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_00a24bd8-acd7-4ce1-90f2-8f6d25e9ce03",
+            "kind": "player",
+            "position": {
+              "x": 1360,
+              "y": 610
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "Именем старосты — пропусти меня на склад.",
+              "params": {
+                "when": "skillAtLeast",
+                "skill": "authority",
+                "value": 3,
+                "locked": true,
+                "lockText": "нужен Авторитет 3"
+              }
+            }
+          },
+          {
+            "id": "node_d4d1edde-af48-4759-8733-94707a96f08b",
+            "kind": "npc",
+            "position": {
+              "x": 1690,
+              "y": 800
+            },
+            "data": {
+              "title": "Склад",
+              "text": "Слушаюсь. Только ничего не трогай без Мирона.",
+              "params": {}
+            }
+          },
+          {
+            "id": "node_be56a742-0e3b-47b4-9787-c1053b2277f1",
+            "kind": "player",
+            "position": {
+              "x": 1360,
+              "y": 800
+            },
+            "data": {
+              "title": "Ответ",
+              "text": "У меня есть железо для меча.",
+              "params": {
+                "when": "hasItem",
+                "item": "minecraft:iron_ingot",
+                "count": 3,
+                "locked": true,
+                "lockText": "нужно 3 железных слитка"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge_2a954fed-c1f3-4db7-929c-ada17015aaa7",
+            "source": "node_2a0de433-f80d-4d38-9266-8db2c2aed0a4",
+            "target": "node_52b8a9cd-d946-499b-96dc-f7008a679559",
+            "port": "yes"
+          },
+          {
+            "id": "edge_e4a484f3-66bd-4711-80a8-d06ccf8f969c",
+            "source": "node_2a0de433-f80d-4d38-9266-8db2c2aed0a4",
+            "target": "node_6ac6e99e-b31f-4b6d-b2c8-50ab0300c011",
+            "port": "no"
+          },
+          {
+            "id": "edge_5dbba264-1f6f-48a7-b9ee-9522822e39fa",
+            "source": "node_52b8a9cd-d946-499b-96dc-f7008a679559",
+            "target": "node_2cce8689-3dcf-41e3-bee6-e34516044dc4",
+            "port": "next"
+          },
+          {
+            "id": "edge_92d8a626-4a18-49f0-959b-b3b8c92ad9ab",
+            "source": "node_2cce8689-3dcf-41e3-bee6-e34516044dc4",
+            "target": "node_16ddf787-7b4d-4035-b389-5dcdb5deaa9e",
+            "port": "next"
+          },
+          {
+            "id": "edge_d88bfb65-38fb-476e-81b6-63888fd34f5a",
+            "source": "node_16ddf787-7b4d-4035-b389-5dcdb5deaa9e",
+            "target": "node_a69a5b44-5d2c-4908-ac63-f1d7b32ddc40",
+            "port": "next"
+          },
+          {
+            "id": "edge_b166a1d4-d84b-42c7-858f-01687b44fb31",
+            "source": "node_a69a5b44-5d2c-4908-ac63-f1d7b32ddc40",
+            "target": "node_ed055776-96ca-4ae8-acc4-1dc1ab9eb9e4",
+            "port": "next"
+          },
+          {
+            "id": "edge_5f904cbe-7358-40a8-b384-0e0bb6366050",
+            "source": "node_ed055776-96ca-4ae8-acc4-1dc1ab9eb9e4",
+            "target": "node_6af3fba4-d5bc-4dac-a55a-a20ec3601ff2",
+            "port": "next"
+          },
+          {
+            "id": "edge_f0c8146d-1a0c-42ae-ab6e-f32c38e0a3b7",
+            "source": "node_6af3fba4-d5bc-4dac-a55a-a20ec3601ff2",
+            "target": "node_451e1f18-503a-499c-ae9e-44325902585f",
+            "port": "next"
+          },
+          {
+            "id": "edge_335910eb-2ca7-4163-bf4c-3e43a7c55040",
+            "source": "node_52b8a9cd-d946-499b-96dc-f7008a679559",
+            "target": "node_ff9b8ebb-2442-4e8e-9840-6f299ab39488",
+            "port": "next"
+          },
+          {
+            "id": "edge_8f14dfbd-6dda-413d-a699-3fcf97eb7623",
+            "source": "node_6ac6e99e-b31f-4b6d-b2c8-50ab0300c011",
+            "target": "node_3dbbae1e-8123-4fae-be9e-3c05792368a0",
+            "port": "yes"
+          },
+          {
+            "id": "edge_71a6ec4b-2717-4c88-b3e3-e14f09cfeffb",
+            "source": "node_6ac6e99e-b31f-4b6d-b2c8-50ab0300c011",
+            "target": "node_8b156b3a-1521-40c9-a03f-4427e6e8d183",
+            "port": "no"
+          },
+          {
+            "id": "edge_1ea28b13-e7bd-41f2-b854-6ecbe2cf4e52",
+            "source": "node_8b156b3a-1521-40c9-a03f-4427e6e8d183",
+            "target": "node_8fc97ad1-4544-45be-8f68-d0f4ed8ab4a1",
+            "port": "yes"
+          },
+          {
+            "id": "edge_c34e5f1c-81e4-4003-9001-94d3d8b5bf2a",
+            "source": "node_8b156b3a-1521-40c9-a03f-4427e6e8d183",
+            "target": "node_df3833f1-c796-4cc6-a143-3c957377a450",
+            "port": "no"
+          },
+          {
+            "id": "edge_b052cf31-b1b4-44bd-8f92-1668ad9abb1c",
+            "source": "node_df3833f1-c796-4cc6-a143-3c957377a450",
+            "target": "node_95b61d34-afd7-4d6b-86a4-55505868926f",
+            "port": "next"
+          },
+          {
+            "id": "edge_43be4982-5c98-411c-970c-41ed0885f193",
+            "source": "node_95b61d34-afd7-4d6b-86a4-55505868926f",
+            "target": "node_33aa5281-7bf1-45c7-b9dd-93c840f38e07",
+            "port": "next"
+          },
+          {
+            "id": "edge_3a6c1592-f1ac-4dde-954b-7fb346c3723c",
+            "source": "node_df3833f1-c796-4cc6-a143-3c957377a450",
+            "target": "node_c9242a1e-69a4-4c7c-8c45-a7c784daeb9c",
+            "port": "next"
+          },
+          {
+            "id": "edge_88046b9b-6b97-4a8c-a673-aed7b3a56c11",
+            "source": "node_c9242a1e-69a4-4c7c-8c45-a7c784daeb9c",
+            "target": "node_b7b0fb80-0d55-495f-95f6-4e398b754b7a",
+            "port": "yes"
+          },
+          {
+            "id": "edge_a2403374-bb82-4080-bbfb-6b5346e3fd8b",
+            "source": "node_b7b0fb80-0d55-495f-95f6-4e398b754b7a",
+            "target": "node_fe1679ff-eaf3-47f4-afdc-28c55ac9f24f",
+            "port": "next"
+          },
+          {
+            "id": "edge_00492ce8-1106-420c-8ab1-5f580cd205e1",
+            "source": "node_c9242a1e-69a4-4c7c-8c45-a7c784daeb9c",
+            "target": "node_8b187f70-db07-41c3-bbfa-24a6f1b805e7",
+            "port": "no"
+          },
+          {
+            "id": "edge_e2ee89b5-7588-468d-8721-4dbc53a0c564",
+            "source": "node_df3833f1-c796-4cc6-a143-3c957377a450",
+            "target": "node_00a24bd8-acd7-4ce1-90f2-8f6d25e9ce03",
+            "port": "next"
+          },
+          {
+            "id": "edge_403f031c-0363-4892-af67-b7a088f32fae",
+            "source": "node_00a24bd8-acd7-4ce1-90f2-8f6d25e9ce03",
+            "target": "node_d4d1edde-af48-4759-8733-94707a96f08b",
+            "port": "next"
+          },
+          {
+            "id": "edge_54e8262f-0a54-4542-9718-a290f9361df6",
+            "source": "node_df3833f1-c796-4cc6-a143-3c957377a450",
+            "target": "node_be56a742-0e3b-47b4-9787-c1053b2277f1",
+            "port": "next"
+          },
+          {
+            "id": "edge_a874c8d5-8dfd-4f41-bbdd-d3f27cf814ca",
+            "source": "node_be56a742-0e3b-47b4-9787-c1053b2277f1",
+            "target": "node_52b8a9cd-d946-499b-96dc-f7008a679559",
+            "port": "next"
+          }
+        ]
+      },
+      "behavior": {
+        "startNodeId": "node_d24cf306-6b78-4759-a3de-6d1dcdc2cf63",
+        "nodes": [
+          {
+            "id": "node_d24cf306-6b78-4759-a3de-6d1dcdc2cf63",
+            "kind": "event",
+            "position": {
+              "x": 60,
+              "y": 160
+            },
+            "data": {
+              "title": "Событие",
+              "text": "",
+              "params": {
+                "event": "damaged"
+              }
+            }
+          },
+          {
+            "id": "node_53aedde2-ea0f-4f30-bf5c-c6fc46972e63",
+            "kind": "condition",
+            "position": {
+              "x": 400,
+              "y": 160
+            },
+            "data": {
+              "title": "Сильно ранен?",
+              "text": "",
+              "params": {
+                "test": "healthBelow",
+                "value": 10
+              }
+            }
+          },
+          {
+            "id": "node_3358641e-e097-4453-b450-6e724d3d23a1",
+            "kind": "action",
+            "position": {
+              "x": 740,
+              "y": 40
+            },
+            "data": {
+              "title": "Позвать на помощь",
+              "text": "Ко мне, стража!",
+              "params": {
+                "action": "say"
+              }
+            }
+          },
+          {
+            "id": "node_a52ecfae-5790-428a-ac01-4aed31cca588",
+            "kind": "action",
+            "position": {
+              "x": 740,
+              "y": 280
+            },
+            "data": {
+              "title": "Возмутиться",
+              "text": "Ай! За что?!",
+              "params": {
+                "action": "say"
+              }
+            }
+          },
+          {
+            "id": "node_d1aa50d8-ad9e-4e25-80ee-2ff326dddd10",
+            "kind": "event",
+            "position": {
+              "x": 60,
+              "y": 420
+            },
+            "data": {
+              "title": "Событие",
+              "text": "",
+              "params": {
+                "event": "interact"
+              }
+            }
+          },
+          {
+            "id": "node_9d261b58-483b-455f-b519-a5f6d0f13f94",
+            "kind": "action",
+            "position": {
+              "x": 400,
+              "y": 420
+            },
+            "data": {
+              "title": "Действие",
+              "text": "",
+              "params": {
+                "action": "openDialogue"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge_ef3817a5-7dd1-4b0f-9b01-7f32f0c40577",
+            "source": "node_d24cf306-6b78-4759-a3de-6d1dcdc2cf63",
+            "target": "node_53aedde2-ea0f-4f30-bf5c-c6fc46972e63",
+            "port": "next"
+          },
+          {
+            "id": "edge_570d1f92-f3c1-4cca-a4fa-079390af07f3",
+            "source": "node_53aedde2-ea0f-4f30-bf5c-c6fc46972e63",
+            "target": "node_3358641e-e097-4453-b450-6e724d3d23a1",
+            "port": "yes"
+          },
+          {
+            "id": "edge_639385b1-cce2-4761-a6a7-a140d521844c",
+            "source": "node_53aedde2-ea0f-4f30-bf5c-c6fc46972e63",
+            "target": "node_a52ecfae-5790-428a-ac01-4aed31cca588",
+            "port": "no"
+          },
+          {
+            "id": "edge_61bed42a-81fc-4569-8ad1-6e390ea14401",
+            "source": "node_d1aa50d8-ad9e-4e25-80ee-2ff326dddd10",
+            "target": "node_9d261b58-483b-455f-b519-a5f6d0f13f94",
+            "port": "next"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc_6213c041-8d9a-4320-847e-b6338b905a1f",
+      "name": "Пушок",
+      "role": "Деревенский кот",
+      "appearance": {
+        "skin": "minecraft:player/steve",
+        "accent": "#e7b469",
+        "model": "minecraft:cat",
+        "slim": false
+      },
+      "stats": {
+        "health": 10,
+        "speed": 0.3
+      },
+      "equipment": {
+        "mainHand": "",
+        "offHand": "",
+        "head": "",
+        "chest": "",
+        "legs": "",
+        "feet": ""
+      },
+      "life": {
+        "invulnerable": true,
+        "respawn": true,
+        "respawnDelay": 30
+      },
+      "movement": {
+        "mode": "wander",
+        "radius": 5
+      },
+      "sounds": {
+        "ambient": "minecraft:entity.cat.ambient",
+        "interval": 15,
+        "hurt": "",
+        "death": "",
+        "talk": ""
+      },
+      "trade": {
+        "restockMinutes": 20,
+        "offers": []
+      },
+      "dialogue": {
+        "startNodeId": "node_fcbc570d-4259-45a3-82a4-f95ea836baa8",
+        "nodes": [
+          {
+            "id": "node_fcbc570d-4259-45a3-82a4-f95ea836baa8",
+            "kind": "npc",
+            "position": {
+              "x": 60,
+              "y": 120
+            },
+            "data": {
+              "title": "Кот",
+              "text": "Мяу?",
+              "params": {}
+            }
+          }
+        ],
+        "edges": []
+      },
+      "behavior": {
+        "startNodeId": "node_633c95ee-df29-49a5-8711-207b987eae7f",
+        "nodes": [
+          {
+            "id": "node_633c95ee-df29-49a5-8711-207b987eae7f",
+            "kind": "event",
+            "position": {
+              "x": 60,
+              "y": 120
+            },
+            "data": {
+              "title": "Событие",
+              "text": "",
+              "params": {
+                "event": "interact"
+              }
+            }
+          },
+          {
+            "id": "node_8bf9b75b-8338-4df7-8273-5651bb1637c9",
+            "kind": "condition",
+            "position": {
+              "x": 400,
+              "y": 120
+            },
+            "data": {
+              "title": "В настроении?",
+              "text": "",
+              "params": {
+                "test": "chance",
+                "value": 70
+              }
+            }
+          },
+          {
+            "id": "node_ef9a1744-7464-4549-951e-25b76d1e8bf1",
+            "kind": "action",
+            "position": {
+              "x": 740,
+              "y": 20
+            },
+            "data": {
+              "title": "Мурлыкать",
+              "text": "Мр-р-р…",
+              "params": {
+                "action": "say"
+              }
+            }
+          },
+          {
+            "id": "node_c71e6884-dda7-46b8-9da8-4b99f754bfaa",
+            "kind": "action",
+            "position": {
+              "x": 1080,
+              "y": 20
+            },
+            "data": {
+              "title": "Сердечки",
+              "text": "Привет, путник!",
+              "params": {
+                "action": "particles",
+                "particle": "minecraft:heart",
+                "count": 5
+              }
+            }
+          },
+          {
+            "id": "node_28bbcbdd-6053-4834-96f7-5a4195905245",
+            "kind": "action",
+            "position": {
+              "x": 740,
+              "y": 240
+            },
+            "data": {
+              "title": "Шипеть",
+              "text": "Ш-ш-ш!",
+              "params": {
+                "action": "say"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge_60469b24-cec6-42bd-8520-4efa27401a89",
+            "source": "node_633c95ee-df29-49a5-8711-207b987eae7f",
+            "target": "node_8bf9b75b-8338-4df7-8273-5651bb1637c9",
+            "port": "next"
+          },
+          {
+            "id": "edge_c034d25d-2ad9-41c2-ad1a-4e88c5b66f14",
+            "source": "node_8bf9b75b-8338-4df7-8273-5651bb1637c9",
+            "target": "node_ef9a1744-7464-4549-951e-25b76d1e8bf1",
+            "port": "yes"
+          },
+          {
+            "id": "edge_796696fe-dd35-42fe-98b0-e87a3a126e0a",
+            "source": "node_8bf9b75b-8338-4df7-8273-5651bb1637c9",
+            "target": "node_28bbcbdd-6053-4834-96f7-5a4195905245",
+            "port": "no"
+          },
+          {
+            "id": "edge_5ffc4a1b-ba8c-4269-b1a2-6fb7d18bdc57",
+            "source": "node_ef9a1744-7464-4549-951e-25b76d1e8bf1",
+            "target": "node_c71e6884-dda7-46b8-9da8-4b99f754bfaa",
+            "port": "next"
+          }
+        ]
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "quest_f13f24e0-6911-4e6f-a03d-eab624a3b476",
+      "title": "Ночные гости",
+      "description": "Мертвецы по ночам выходят из леса. Мирон просит победить троих.",
+      "npcId": "npc_f59f6295-37a0-423b-bef4-01a056cd13f7",
+      "objective": {
+        "kind": "kill",
+        "target": "minecraft:zombie",
+        "count": 3
+      },
+      "reward": {
+        "item": "minecraft:emerald",
+        "count": 2,
+        "xp": 30,
+        "skillPoints": 1
+      },
+      "nextQuestId": null,
+      "position": {
+        "x": 60,
+        "y": 120
+      }
+    },
+    {
+      "id": "quest_413cd909-5ed1-46c6-a1ad-d8749d4ebf9c",
+      "title": "Очищение",
+      "description": "Вере нужны осколки аметиста для обряда против проклятия.",
+      "npcId": "npc_7d5ff1d7-643e-436e-918e-3a74f141c9ad",
+      "objective": {
+        "kind": "collect",
+        "target": "minecraft:amethyst_shard",
+        "count": 4
+      },
+      "reward": {
+        "item": "minecraft:emerald",
+        "count": 5,
+        "xp": 60,
+        "skillPoints": 2
+      },
+      "nextQuestId": null,
+      "position": {
+        "x": 420,
+        "y": 120
+      }
+    }
+  ],
+  "skills": {
+    "startPoints": 3,
+    "list": [
+      {
+        "id": "logic",
+        "name": "Логика",
+        "group": "Разум",
+        "description": "Анализ фактов и поиск противоречий.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "encyclopedia",
+        "name": "Энциклопедия",
+        "group": "Разум",
+        "description": "Знания об истории, мире и событиях.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "perception",
+        "name": "Внимательность",
+        "group": "Чутьё",
+        "description": "Обнаружение скрытых деталей и улик.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "persuasion",
+        "name": "Убеждение",
+        "group": "Общение",
+        "description": "Влияние на решения собеседников.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "authority",
+        "name": "Авторитет",
+        "group": "Общение",
+        "description": "Давление, угрозы и запугивание.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "deception",
+        "name": "Обман",
+        "group": "Общение",
+        "description": "Ложь, блеф и манипуляции.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "empathy",
+        "name": "Эмпатия",
+        "group": "Чутьё",
+        "description": "Понимание чувств и мотивов людей.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "intuition",
+        "name": "Интуиция",
+        "group": "Чутьё",
+        "description": "Предчувствия и неочевидные догадки.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "occultism",
+        "name": "Оккультизм",
+        "group": "Разум",
+        "description": "Знания о магии, культах и сверхъестественном.",
+        "start": 1,
+        "max": 10
+      },
+      {
+        "id": "luck",
+        "name": "Удача",
+        "group": "Удача",
+        "description": "Неожиданные возможности и благоприятные исходы проверок.",
+        "start": 1,
+        "max": 10
+      }
+    ]
+  }
+}
