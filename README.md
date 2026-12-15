@@ -37,7 +37,7 @@ npm run build
 npm start
 ```
 
-`npm run dev` запускает веб-версию для разработки. Для portable-сборки Windows x64 выполните `npm run package`; результат появится в `editor/release/NPC-Studio-win32-x64/`.
+`npm run dev` запускает веб-версию для разработки. Для одного portable EXE Windows x64 выполните `npm run package:portable`; результат появится в `editor/release/portable/NPC-Studio-0.1.0-Windows-x64-Portable.exe` (версия редактора задаётся в `editor/package.json`). Файл запускается без установки и автоматически распаковывает приложение во временную папку. Команда `npm run package` по-прежнему собирает обычную папку `editor/release/NPC-Studio-win32-x64/`.
 
 ## Сборка мода
 

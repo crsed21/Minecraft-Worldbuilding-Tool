@@ -1,0 +1,20 @@
+appId: dev.npcstudio.editor
+productName: NPC Studio
+directories:
+  output: release/portable
+files:
+  - dist/**/*
+  - electron/**/*
+  - shared/**/*
+  - package.json
+asar: true
+npmRebuild: false
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  signAndEditExecutable: false
+portable:
+  artifactName: NPC-Studio-${version}-Windows-${arch}-Portable.exe
+  requestExecutionLevel: user
